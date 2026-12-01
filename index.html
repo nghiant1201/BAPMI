@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<script>window.BAPMI_GATE = {"salt": "830770e72eedd91fed1836a0155ff1fd", "iter": 150000, "hash": "308cb0315d62b85f83064f13199b6cd8ba97020950d1b8b84823445d3e17105e"};</script>
+<script>window.BAPMI_GATE = {"salt": "854a20f453c6276190ae81d48281a3d0", "iter": 150000, "hash": "5ad691b886f6093fe352a272ad5019383000520d66facf735896f8789049adbe"};</script>
 </head>
 <body>
 <meta charset="utf-8">
@@ -130,6 +130,8 @@ body.robot-full .stats{display:none}
 .tkb-free{font-size:13px; font-weight:600}
 .tkb-row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:8px}
 .tkb-row input[type=time], .tkb-row input[type=text]{border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:var(--surface); color:var(--ink)}
+.tapgo{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom, 0px) + 24px); z-index:70; border:0; border-radius:999px; padding:16px 26px; font-size:19px; font-weight:800; background:var(--corn); color:#1A1200; box-shadow:0 10px 30px var(--shadow); cursor:pointer; animation:wpulse 1.4s ease-in-out infinite; max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion: reduce){ .tapgo{animation:none} }
 .welcome{border:3px solid var(--corn)}
 .welcome.pulse{animation:wpulse 1.2s ease-in-out 3}
 @keyframes wpulse{50%{box-shadow:0 0 0 8px var(--corn)}}
@@ -448,7 +450,7 @@ function gate(){
   });
   setTimeout(() => inp.focus(), 100);
 }
-/*BAN-START*/const APP_VERSION = {"ban": "1.6.0", "ngay": "2026-12-01", "ghi_chu": ["Mở app là Bắp Mì chào và hỏi “Hôm nay bạn cần mình giúp gì?”, nghe bạn trả lời", "Không thấy trả lời thì Bắp Mì gợi ý học tiếng Anh, tiếng Trung hoặc chỉnh sửa lịch học; luôn có 4 nút to để bấm thay cho nói"], "lich_su": [{"ban": "1.5.0", "ngay": "2026-12-01", "ghi_chu": ["Nhắc trước giờ học: mỗi giờ học chọn được đúng giờ, 5, 10, 15, 30 phút, 1 hoặc 2 tiếng (“còn 15 phút nữa là đến giờ học…”)", "Thêm / đổi / xóa lịch bằng giọng nói: “Hello Bắp Mì, thêm lịch học tiếng Anh thứ hai lúc 7 giờ tối”; thiếu gì Bắp Mì hỏi lại, kể cả nhắc trước bao lâu, và hỏi “đúng không?” trước khi lưu", "Nói “hôm nay nghỉ” để tắt nhắc học hôm nay; bố mẹ bật / tắt sửa lịch bằng giọng nói ở Lịch & cài đặt"]}, {"ban": "1.4.0", "ngay": "2026-12-01", "ghi_chu": ["Thời khóa biểu từ ảnh: chụp hoặc chọn ảnh, Bắp Mì đọc ra từng buổi theo Thứ 2 … Chủ nhật, xem lại và sửa trước khi lưu (riêng từng bạn)", "Lớp Tiếng Anh / Tiếng Trung buổi tối, cuối tuần tự thêm vào lịch nhắc (nhắc trước 15 phút); gợi ý giờ tự học vào chỗ trống"]}, {"ban": "1.3.1", "ngay": "2026-12-01", "ghi_chu": ["Đổi mã gia đình: mọi máy nhập mã mới một lần"]}, {"ban": "1.3.0", "ngay": "2026-12-01", "ghi_chu": ["Chọn mẫu AI cho phần Nói chuyện: Claude Haiku 5.5 hoặc Gemini (dùng khóa Google AI Studio của bố mẹ, app tự lấy danh sách mẫu, mẫu Pro xếp đầu)", "Hướng dẫn nối AI ngay lúc cài: mỗi máy dán khóa một lần"]}, {"ban": "1.2.0", "ngay": "2026-12-01", "ghi_chu": ["Phần Nói chuyện và nhận xét phát âm chuyển sang Claude Haiku 5.5: nhanh hơn, rẻ hơn khoảng 40 lần (vài chục nghìn đồng một tháng)"]}, {"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"]}, {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}, {"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
+/*BAN-START*/const APP_VERSION = {"ban": "1.6.1", "ngay": "2026-12-01", "ghi_chu": ["Sửa lỗi robot không chào khi mở app: đợi giọng đọc của máy tải xong, vẫn nói khi máy không có giọng riêng; không mở lại màn hình chọn máy", "Robot nói tiếng Việt mặc định (chào, khen, nhắc giờ học, kết quả bài); chỉ dùng tiếng Anh / Trung khi đọc bài học", "Nút to “Chạm để Bắp Mì chào bạn” khi máy chưa cho phát tiếng; khung kiểm tra giọng Việt / Anh / Trung và cách cài giọng"], "lich_su": [{"ban": "1.6.0", "ngay": "2026-12-01", "ghi_chu": ["Mở app là Bắp Mì chào và hỏi “Hôm nay bạn cần mình giúp gì?”, nghe bạn trả lời", "Không thấy trả lời thì Bắp Mì gợi ý học tiếng Anh, tiếng Trung hoặc chỉnh sửa lịch học; luôn có 4 nút to để bấm thay cho nói"]}, {"ban": "1.5.0", "ngay": "2026-12-01", "ghi_chu": ["Nhắc trước giờ học: mỗi giờ học chọn được đúng giờ, 5, 10, 15, 30 phút, 1 hoặc 2 tiếng (“còn 15 phút nữa là đến giờ học…”)", "Thêm / đổi / xóa lịch bằng giọng nói: “Hello Bắp Mì, thêm lịch học tiếng Anh thứ hai lúc 7 giờ tối”; thiếu gì Bắp Mì hỏi lại, kể cả nhắc trước bao lâu, và hỏi “đúng không?” trước khi lưu", "Nói “hôm nay nghỉ” để tắt nhắc học hôm nay; bố mẹ bật / tắt sửa lịch bằng giọng nói ở Lịch & cài đặt"]}, {"ban": "1.4.0", "ngay": "2026-12-01", "ghi_chu": ["Thời khóa biểu từ ảnh: chụp hoặc chọn ảnh, Bắp Mì đọc ra từng buổi theo Thứ 2 … Chủ nhật, xem lại và sửa trước khi lưu (riêng từng bạn)", "Lớp Tiếng Anh / Tiếng Trung buổi tối, cuối tuần tự thêm vào lịch nhắc (nhắc trước 15 phút); gợi ý giờ tự học vào chỗ trống"]}, {"ban": "1.3.1", "ngay": "2026-12-01", "ghi_chu": ["Đổi mã gia đình: mọi máy nhập mã mới một lần"]}, {"ban": "1.3.0", "ngay": "2026-12-01", "ghi_chu": ["Chọn mẫu AI cho phần Nói chuyện: Claude Haiku 5.5 hoặc Gemini (dùng khóa Google AI Studio của bố mẹ, app tự lấy danh sách mẫu, mẫu Pro xếp đầu)", "Hướng dẫn nối AI ngay lúc cài: mỗi máy dán khóa một lần"]}, {"ban": "1.2.0", "ngay": "2026-12-01", "ghi_chu": ["Phần Nói chuyện và nhận xét phát âm chuyển sang Claude Haiku 5.5: nhanh hơn, rẻ hơn khoảng 40 lần (vài chục nghìn đồng một tháng)"]}, {"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"]}, {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}]};/*BAN-END*/
 gate();   // màn hình mã gia đình (cần APP_VERSION để hiện số phiên bản)
 /* ============ TIỆN ÍCH ============ */
 const $ = s => document.querySelector(s);
@@ -623,33 +625,43 @@ setInterval(() => { // đảo mắt khi rảnh
   robotEl.style.setProperty('--lx', x + 'px'); robotEl.style.setProperty('--ly', y + 'px');
 }, 3200);
 const CHEERS = ['Bạn học đều tay lắm!', 'Mỗi ngày 15 phút là đủ giỏi rồi.', 'Nói to lên một chút, Bắp Mì nghe rõ hơn đó.', 'Sai cũng không sao, sửa là nhớ lâu.', 'Bấm vào Giáo trình để học tiếp nhé.'];
-robotEl.addEventListener('click', () => {
+robotEl.addEventListener('click', () => {   // chạm robot: nói tiếng Việt (mặc định); tiếng Anh / Trung chỉ dùng trong bài học
   robot.mood('happy', 1600);
-  const lang = state.lang; const hi = lang === 'en' ? 'Hello! Let\'s learn English!' : '你好！我们一起学中文吧！';
-  robot.say(pick(CHEERS)); say(hi, lang);
+  const c = pick(CHEERS); robot.say(c); say(`${state.name} ơi, ${c.charAt(0).toLowerCase() + c.slice(1)}`, 'vi');
 });
 
-/* ============ ĐỌC TO ============ */
+/* ============ ĐỌC TO ============
+   Robot nói TIẾNG VIỆT mặc định (chào, khen, nhắc, hướng dẫn). Tiếng Anh / Trung chỉ dùng cho nội dung học.
+   Danh sách giọng của trình duyệt tải chậm (Chrome Android trả rỗng lúc mới mở) ⇒ đợi voiceschanged tối đa 2 giây.
+   Không thấy giọng riêng cho ngôn ngữ ⇒ vẫn nói, chỉ đặt u.lang (máy tự chọn giọng hợp, vd iPhone có giọng Việt "Linh"). */
 let browserVoices = [];
-function loadVoices(){ try { browserVoices = speechSynthesis.getVoices(); } catch(e){} }
+const LANG_TAG = { vi:'vi-VN', en:'en-US', zh:'zh-CN' };
+function loadVoices(){ try { browserVoices = speechSynthesis.getVoices() || []; } catch(e){} }
+let voicesWait = null;
+function voicesReady(){
+  if (!('speechSynthesis' in window)) return Promise.resolve();
+  loadVoices(); if (browserVoices.length) return Promise.resolve();
+  return voicesWait || (voicesWait = new Promise(res => { const done = () => { loadVoices(); res(); }; try { speechSynthesis.addEventListener('voiceschanged', done, { once:true }); } catch(e){} setTimeout(done, 2000); }));
+}
 if ('speechSynthesis' in window){ loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', loadVoices); }
-const bvFor = lang => browserVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang === 'zh' ? 'zh' : lang === 'vi' ? 'vi' : 'en'));
-function canSpeak(lang){ return (tts && !ttsBlocked) || (!ttsBlocked && !!bvFor(lang)); }
+const bvFor = lang => browserVoices.find(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(lang === 'zh' ? 'zh' : lang === 'vi' ? 'vi' : 'en'));
+function canSpeak(lang){ return (tts && !ttsBlocked) || (!ttsBlocked && 'speechSynthesis' in window); }
 let lastSaid = null;
 async function say(text, lang, rate){
   rate = rate || state.rate;
-  if (lang === 'vi' && !(tts && !ttsBlocked) && !bvFor('vi')) return;   // máy không có giọng Việt: chỉ hiện chữ
   if (lang !== 'vi') lastSaid = { text, lang };
   robot.talk(true); ears.hold(true);   // robot nói thì tạm không nghe, tránh tự nghe giọng mình
   try {
     if (tts && !ttsBlocked){
       await tts.speak(text, { language: lang === 'zh' ? 'zh' : lang === 'vi' ? 'vi' : 'en', rate: lang === 'vi' ? 1 : rate });
-    } else if (!ttsBlocked && 'speechSynthesis' in window && bvFor(lang)){
+    } else if (!ttsBlocked && 'speechSynthesis' in window){
+      await voicesReady();
       await new Promise(res => {
         speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text); const v = bvFor(lang);
-        u.voice = v; u.lang = v.lang; u.rate = rate; u.onend = u.onerror = res; speechSynthesis.speak(u);
-        setTimeout(res, 15000);
+        const u = new SpeechSynthesisUtterance(text), v = bvFor(lang);
+        if (v){ u.voice = v; u.lang = v.lang; } else u.lang = LANG_TAG[lang] || 'vi-VN';
+        u.rate = lang === 'vi' ? 1 : rate; u.onend = u.onerror = res; speechSynthesis.speak(u);
+        setTimeout(res, Math.max(4000, text.length * 120));
       });
     } else {
       robot.say('Máy này chưa đọc to được.', 'Xem chữ và phiên âm bên dưới nhé.');
@@ -1163,7 +1175,7 @@ function pronPanel(lang, item, opts = {}){
       h('div', {class:'stack', style:'gap:4px'}, h('b', null, verdict), h('div', {class:'heard'}, 'Bắp Mì nghe được: ', h('b', null, '“' + heard + '”')),
         g.parts.some(p => !p.ok) ? h('div', {class:'heard'}, 'Chữ ', h('b', {style:'color:var(--bad)'}, 'đỏ gạch sóng'), ' là chỗ Bắp Mì chưa nghe ra đúng.') : null)));
     robot.mood(g.score >= 85 ? 'happy' : g.score >= 55 ? null : 'sad', 1800);
-    robot.say(verdict);
+    robot.say(verdict); say(verdict, 'vi');
     addXP(Math.max(2, g.score / 10), 'pron');
     if (opts.onScore) opts.onScore(g.score);
     if (aiReady()){
@@ -1336,7 +1348,7 @@ function setProfile(id){
 }
 $('#lang-en').addEventListener('click', () => setLang('en'));
 $('#lang-zh').addEventListener('click', () => setLang('zh'));
-function setLang(l){ if (state.lang === l) return; state.lang = l; saveSoon(); go(view); robot.say(l === 'en' ? 'Mình chuyển sang Tiếng Anh nhé!' : 'Mình chuyển sang Tiếng Trung nhé!'); robot.mood('happy', 1200); }
+function setLang(l){ if (state.lang === l) return; state.lang = l; saveSoon(); go(view); { const m = l === 'en' ? 'Mình chuyển sang học tiếng Anh nhé!' : 'Mình chuyển sang học tiếng Trung nhé!'; robot.say(m); say(m, 'vi'); } robot.mood('happy', 1200); }
 $('#rate').addEventListener('change', e => { state.rate = +e.target.value; saveSoon(); });
 
 /* ============ HÔM NAY ============ */
@@ -1546,7 +1558,7 @@ function renderQuiz(body, lang, i, rec){
     if (k >= qs.length){
       const pass = right >= 6; rec.quiz = Math.max(rec.quiz || 0, right);
       if (pass && !rec.st[4]){ rec.st[4] = 1; rec.st[1] || (rec.st[1] = 1, addCards(lang, i)); addXP(50); } else saveSoon();
-      robot.mood(pass ? 'happy' : 'sad', 2500); robot.say(pass ? `Đúng ${right}/8, qua bài rồi!` : `Đúng ${right}/8, cần 6 câu. Ôn lại chút nhé!`);
+      robot.mood(pass ? 'happy' : 'sad', 2500); { const m = pass ? `Đúng ${right} trên 8 câu, qua bài rồi! Giỏi quá!` : `Đúng ${right} trên 8 câu, cần 6 câu. Ôn lại chút nhé!`; robot.say(m); say(m, 'vi'); }
       body.append(h('div', {class:'flash'}, h('div', {class:'a'}, `${right}/8`), h('div', {class:'q'}, pass ? 'Chúc mừng! Bạn đã qua bài này.' : 'Chưa đủ 6 câu đúng, làm lại nhé.'),
         h('div', {class:'row', style:'justify-content:center'},
           pass && i < lessonsOf(lang).length - 1 ? h('button', {class:'btn primary', type:'button', onclick: () => go('course', {i: i+1, step: 0})}, `Sang bài ${i+2} →`) : null,
@@ -1996,11 +2008,33 @@ function renderPlan(root){
   }
   if (STANDALONE) root.append(aiPanel());
   else root.append(h('div', {class:'panel stack'}, h('h2', {class:'h3'}, 'Mẫu AI'), h('div', null, 'Trên claude.ai, phần Nói chuyện dùng ', h('b', null, 'Claude Haiku 5.5'), ' qua tài khoản đang đăng nhập. Muốn chọn Gemini thì dùng bản cài trên điện thoại / iPad (mục này trong bản cài).')));
+  root.append(voicePanel());
   root.append(backupPanel());
   root.append(versionPanel());
   drawDesk();
 }
 
+
+/* Khung kiểm tra giọng đọc của máy (Lịch & cài đặt) */
+function voicePanel(){
+  const box = h('div', {class:'panel stack', id:'voice-panel'}, h('h2', {class:'h3'}, 'Giọng nói trên máy này'), h('div', null, 'Đang kiểm tra giọng đọc…'));
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const SAMPLE = { vi:['vi', 'Xin chào, mình là Bắp Mì!'], en:['en', 'Hello, I am Bap Mi!'], zh:['zh', '你好，我是巴米！'] };
+  voicesReady().then(() => {
+    box.lastChild.remove();
+    const viaClaude = tts && !ttsBlocked;
+    const row = (k, name) => { const ok = viaClaude || !!bvFor(k); return h('div', {class:'row', style:'gap:10px'},
+      h('span', {style:'font-weight:700; min-width:120px'}, name), h('span', {class: ok ? 'state-on' : 'state-off'}, ok ? 'có giọng' : 'chưa thấy giọng riêng'),
+      h('button', {class:'btn sm', type:'button', onclick: () => say(SAMPLE[k][1], SAMPLE[k][0])}, 'Nghe thử')); };
+    box.append(h('div', null, 'Bắp Mì nói ', h('b', null, 'tiếng Việt'), ' khi chào, khen, nhắc giờ học; chỉ dùng tiếng Anh / tiếng Trung khi đọc bài học.'),
+      row('vi', 'Tiếng Việt'), row('en', 'Tiếng Anh'), row('zh', 'Tiếng Trung'),
+      viaClaude ? h('div', {style:'font-size:13.5px'}, 'Trên claude.ai dùng giọng của Claude.') : null,
+      h('div', {class:'note'}, h('b', null, 'Bấm Nghe thử mà không có tiếng hoặc đọc sai giọng: '), ios
+        ? 'vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → chọn Tiếng Việt (Linh), Tiếng Trung, Tiếng Anh và tải giọng về. Bật chuông, tăng âm lượng, tắt chế độ im lặng.'
+        : 'vào Cài đặt → Quản lý chung (hoặc Hệ thống) → Ngôn ngữ → Chuyển văn bản thành giọng nói → Công cụ ưa thích: Google → bấm bánh răng → Cài đặt dữ liệu giọng nói → tải Tiếng Việt, Tiếng Anh, Tiếng Trung. Tăng âm lượng phương tiện.'));
+  });
+  return box;
+}
 /* ============ SAO LƯU & KHÔI PHỤC TIẾN ĐỘ (cả hai bạn) ============
    File JSON { app:'bapmi', kind:'backup', v, at, store }. Không chứa khóa API. Khôi phục: giữ bản hiện tại để hoàn tác. */
 function progressSummary(st){
@@ -2116,7 +2150,7 @@ function fireReminder(s, test, pid){
     h('button', {class:'btn sm', type:'button', onclick: () => { box.hidden = true; kid.snooze = Date.now() + 10*6e4; kid.snoozeId = s.id || ''; saveSoon(); toast('Bắp Mì sẽ nhắc lại sau 10 phút.'); }}, 'Nhắc lại sau 10 phút'),
     h('button', {class:'btn sm', type:'button', onclick: () => { box.hidden = true; }}, 'Đóng')));
   box.hidden = false;
-  say(msg, 'vi').then(() => say(s.lang === 'en' ? 'Time to study English!' : '该学习中文了！', s.lang));
+  say(msg, 'vi');
 }
 function tick(){ // máy riêng: chỉ nhắc bạn chủ máy · máy dùng chung: nhắc cả hai
   const now = Date.now();
@@ -2221,7 +2255,7 @@ const userActive = () => !!(navigator.userActivation && navigator.userActivation
 function welcomeDone(){ welcomeActed = true; try { welcomeRec && welcomeRec.abort(); } catch(e){} welcomeRec = null; const c = $('#welcome'); if (c) c.remove(); }
 function welcomeAct(k){
   welcomeDone();
-  const learn = l => { if (state.lang !== l) setLang(l); const i = nextLessonIdx(l), st = L(l, i).st, step = Math.max(0, st.findIndex(x => !x)); go('course', { i, step: step < 0 ? 4 : step }); robot.say(`Học tiếp Bài ${i + 1}: ${lessonsOf(l)[i].t}!`); };
+  const learn = l => { if (state.lang !== l) setLang(l); const i = nextLessonIdx(l), st = L(l, i).st, step = Math.max(0, st.findIndex(x => !x)); go('course', { i, step: step < 0 ? 4 : step }); const m = `Mình học tiếp ${LANG_NAME[l].toLowerCase()} Bài ${i + 1}: ${lessonsOf(l)[i].t} nhé!`; robot.say(m); say(m, 'vi'); };
   if (k === 'en') learn('en'); else if (k === 'zh') learn('zh');
   else if (k === 'lich'){ go('plan'); const m = 'Đây là lịch học. Bạn có thể nói: thêm lịch học tiếng Anh thứ hai lúc bảy giờ tối.'; robot.say(m); say(m, 'vi'); if (ears.on) ears.cmdUntil = Date.now() + 12000; }
   else if (k === 'talk') go('chat');
@@ -2271,7 +2305,8 @@ function welcome(){
   if (userActive()) run();
   else {   // chưa chạm màn hình: trình duyệt chưa cho phát tiếng
     robot.say(q, 'Chạm vào màn hình để Bắp Mì nói nhé.');
-    document.addEventListener('pointerdown', () => setTimeout(run, 50), { once:true, capture:true });
+    const tap = h('button', {class:'tapgo', type:'button', id:'tapgo'}, 'Chạm để Bắp Mì chào bạn'); document.body.append(tap);
+    document.addEventListener('pointerdown', () => { tap.remove(); setTimeout(run, 50); }, { once:true, capture:true });
   }
 }
 window.bapmiAfterGate = () => welcome();
@@ -2283,7 +2318,7 @@ function greet(){
 }
 refreshDesk();
 { let robotOn = false; try { robotOn = localStorage.getItem('bapmi-robot') === '1'; } catch(e){}
-  const hv = (location.hash || '#home').slice(1);
+  let hv = (location.hash || '#home').slice(1); if (hv === 'who' && deviceOwner()) hv = 'home';   // đã chọn máy rồi thì không mở lại màn hình chọn
   go(!deviceOwner() ? 'who' : robotOn && hv === 'home' ? 'robot' : hv); }   // máy chưa chọn chủ: hỏi "Máy này của ai?"; tablet đặt bàn: vào màn hình robot
 greet();
 $('#vtag').addEventListener('click', () => $('#ver').click());
@@ -2326,7 +2361,7 @@ tick();
 </script>
 
 <script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.6.0-202612011526').catch(function(){}); }); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.6.1-202612011538').catch(function(){}); }); }
 </script>
 </body>
 </html>

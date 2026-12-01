@@ -1,5 +1,10 @@
 # Bắp Mì — các phiên bản
 
+## 1.6.1 · 2026-12-01
+- Sửa lỗi robot không chào khi mở app: đợi giọng đọc của máy tải xong, vẫn nói khi máy không có giọng riêng; không mở lại màn hình chọn máy
+- Robot nói tiếng Việt mặc định (chào, khen, nhắc giờ học, kết quả bài); chỉ dùng tiếng Anh / Trung khi đọc bài học
+- Nút to “Chạm để Bắp Mì chào bạn” khi máy chưa cho phát tiếng; khung kiểm tra giọng Việt / Anh / Trung và cách cài giọng
+
 ## 1.6.0 · 2026-12-01
 - Mở app là Bắp Mì chào và hỏi “Hôm nay bạn cần mình giúp gì?”, nghe bạn trả lời
 - Không thấy trả lời thì Bắp Mì gợi ý học tiếng Anh, tiếng Trung hoặc chỉnh sửa lịch học; luôn có 4 nút to để bấm thay cho nói
