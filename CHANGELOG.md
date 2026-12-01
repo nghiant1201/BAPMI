@@ -1,5 +1,9 @@
 # Bắp Mì — các phiên bản
 
+## 1.6.0 · 2026-12-01
+- Mở app là Bắp Mì chào và hỏi “Hôm nay bạn cần mình giúp gì?”, nghe bạn trả lời
+- Không thấy trả lời thì Bắp Mì gợi ý học tiếng Anh, tiếng Trung hoặc chỉnh sửa lịch học; luôn có 4 nút to để bấm thay cho nói
+
 ## 1.5.0 · 2026-12-01
 - Nhắc trước giờ học: mỗi giờ học chọn được đúng giờ, 5, 10, 15, 30 phút, 1 hoặc 2 tiếng (“còn 15 phút nữa là đến giờ học…”)
 - Thêm / đổi / xóa lịch bằng giọng nói: “Hello Bắp Mì, thêm lịch học tiếng Anh thứ hai lúc 7 giờ tối”; thiếu gì Bắp Mì hỏi lại, kể cả nhắc trước bao lâu, và hỏi “đúng không?” trước khi lưu
