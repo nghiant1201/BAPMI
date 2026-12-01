@@ -1,9 +1,8 @@
 {
- "ban": "1.6.1",
+ "ban": "1.6.2",
  "ngay": "2026-12-01",
  "ghi_chu": [
-  "Sửa lỗi robot không chào khi mở app: đợi giọng đọc của máy tải xong, vẫn nói khi máy không có giọng riêng; không mở lại màn hình chọn máy",
-  "Robot nói tiếng Việt mặc định (chào, khen, nhắc giờ học, kết quả bài); chỉ dùng tiếng Anh / Trung khi đọc bài học",
-  "Nút to “Chạm để Bắp Mì chào bạn” khi máy chưa cho phát tiếng; khung kiểm tra giọng Việt / Anh / Trung và cách cài giọng"
+  "Giọng tiếng Anh / tiếng Trung hay hơn: tự chọn giọng tự nhiên nhất trên máy (Natural, Enhanced, Google, Siri), tiếng Trung chỉ dùng giọng Phổ thông, không dùng giọng Quảng Đông",
+  "Chọn giọng riêng cho từng thứ tiếng ở Lịch & cài đặt → Giọng nói, có nghe thử và hướng dẫn tải giọng chất lượng cao"
  ]
 }

@@ -1,5 +1,9 @@
 # Bắp Mì — các phiên bản
 
+## 1.6.2 · 2026-12-01
+- Giọng tiếng Anh / tiếng Trung hay hơn: tự chọn giọng tự nhiên nhất trên máy (Natural, Enhanced, Google, Siri), tiếng Trung chỉ dùng giọng Phổ thông, không dùng giọng Quảng Đông
+- Chọn giọng riêng cho từng thứ tiếng ở Lịch & cài đặt → Giọng nói, có nghe thử và hướng dẫn tải giọng chất lượng cao
+
 ## 1.6.1 · 2026-12-01
 - Sửa lỗi robot không chào khi mở app: đợi giọng đọc của máy tải xong, vẫn nói khi máy không có giọng riêng; không mở lại màn hình chọn máy
 - Robot nói tiếng Việt mặc định (chào, khen, nhắc giờ học, kết quả bài); chỉ dùng tiếng Anh / Trung khi đọc bài học
