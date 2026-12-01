@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<script>window.BAPMI_GATE = {"salt": "8f485ed10d54a26add3bd22a7ce8ef65", "iter": 150000, "hash": "d492d8d2f3c5d4591a115b14a3a9c9e851e03751faf138a078406c19d8a7247f"};</script>
+<script>window.BAPMI_GATE = {"salt": "13f363f6dcf302b57e21765fc0bb314c", "iter": 150000, "hash": "df171d46df494ef346bb083cc3c42717192f04115765e5077d09cc9984cc4da4"};</script>
 </head>
 <body>
 <meta charset="utf-8">
@@ -434,7 +434,7 @@ function gate(){
   });
   setTimeout(() => inp.focus(), 100);
 }
-/*BAN-START*/const APP_VERSION = {"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"], "lich_su": [{"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}, {"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
+/*BAN-START*/const APP_VERSION = {"ban": "1.2.0", "ngay": "2026-12-01", "ghi_chu": ["Phần Nói chuyện và nhận xét phát âm chuyển sang Claude Haiku 5.5: nhanh hơn, rẻ hơn khoảng 40 lần (vài chục nghìn đồng một tháng)"], "lich_su": [{"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"]}, {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}, {"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
 gate();   // màn hình mã gia đình (cần APP_VERSION để hiện số phiên bản)
 /* ============ TIỆN ÍCH ============ */
 const $ = s => document.querySelector(s);
@@ -836,14 +836,16 @@ function grade(lang, target, heard){
 const STANDALONE = !(window.claude && window.claude.use);
 function apiKey(){ try { return localStorage.getItem('bapmi-key') || ''; } catch(e){ return ''; } }
 const aiReady = () => !!sample || (STANDALONE && !!apiKey());
+/* Mẫu AI: Claude Haiku 5.5 (anh chốt 01/12/2026 — rẻ ~40 lần Opus, đủ tốt cho nói chuyện với trẻ em).
+   Haiku 5.5: không có fallback phía máy chủ (không gửi `fallbacks`), suy nghĩ thích ứng bật sẵn ⇒ effort 'low', đọc khối theo `type`. */
+const AI_MODEL = 'claude-haiku-5-5';
 async function askAI(prompt, schema){
-  if (sample) return sample.json(prompt + '\nChỉ trả về JSON đúng dạng: ' + JSON.stringify(schema.properties), { modelTier:'quick', cache:false });
+  if (sample) return sample.json(prompt + '\nChỉ trả về JSON đúng dạng: ' + JSON.stringify(schema.properties), { model:AI_MODEL, modelTier:'quick', effort:'low', cache:false });
   const key = apiKey(); if (!key) throw { code:'no_key' };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method:'POST',
-    headers:{ 'content-type':'application/json', 'x-api-key': key, 'anthropic-version':'2026-10-21',
-      'anthropic-beta':'server-side-fallback-2026-07-01', 'anthropic-dangerous-direct-browser-access':'true' },
-    body: JSON.stringify({ model:'claude-opus-5-5', max_tokens:2048, fallbacks:'default',
+    headers:{ 'content-type':'application/json', 'x-api-key': key, 'anthropic-version':'2026-10-21', 'anthropic-dangerous-direct-browser-access':'true' },
+    body: JSON.stringify({ model:AI_MODEL, max_tokens:2048,
       output_config:{ effort:'low', format:{ type:'json_schema', schema } },
       messages:[{ role:'user', content: prompt }] })
   });
@@ -852,6 +854,7 @@ async function askAI(prompt, schema){
   if (!res.ok) throw { code:'upstream_error' };
   const data = await res.json();
   if (data.stop_reason === 'refusal') throw { code:'refusal' };
+  if (data.stop_reason === 'max_tokens') throw { code:'upstream_error' };   // bị cắt giữa chừng: JSON không đủ
   const block = (data.content || []).find(b => b.type === 'text');
   if (!block) throw { code:'upstream_error' };
   return JSON.parse(block.text);
@@ -1571,6 +1574,7 @@ function renderPlan(root){
     const key = h('input', {type:'password', id:'api-key', autocomplete:'off', placeholder:'sk-ant-…', value: apiKey(), 'aria-label':'Khóa API Claude', style:'flex:1 1 220px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface)'});
     root.append(h('div', {class:'panel stack'}, h('h2', {class:'h3'}, 'Cài đặt trên máy này'),
       h('div', null, 'Khóa API Claude (không bắt buộc) để bật ', h('b', null, 'trò chuyện tự do'), ' và ', h('b', null, 'nhận xét chi tiết cách sửa phát âm'), '. Khóa chỉ lưu trong máy này, gửi thẳng tới Anthropic. Không có khóa thì học bài, nhập vai, chấm điểm, ôn tập, nhắc lịch vẫn chạy đủ.'),
+      h('div', null, 'Mẫu AI: ', h('b', null, 'Claude Haiku 5.5'), ' (mẫu nhanh, giá rẻ). Mỗi lượt nói chuyện tốn khoảng vài đồng; dùng đều mỗi ngày vẫn chỉ vài chục nghìn đồng một tháng. Dữ liệu gửi qua API không dùng để huấn luyện AI.'),
       h('form', {class:'typed', onsubmit: e => { e.preventDefault(); try { localStorage.setItem('bapmi-key', key.value.trim()); } catch(err){} toast(key.value.trim() ? 'Đã lưu khóa trên máy này.' : 'Đã xóa khóa.'); }}, key, h('button', {class:'btn', type:'submit'}, 'Lưu khóa')),
       h('div', {class:'note'}, 'Tiến độ học lưu trong máy này. Trước khi đổi máy, cài lại app hay xóa dữ liệu trình duyệt, hãy ', h('b', null, 'tải file sao lưu'), ' ở khung dưới.')));
   }
@@ -1828,7 +1832,7 @@ tick();
 </script>
 
 <script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.1.1-202612011441').catch(function(){}); }); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.2.0-202612011453').catch(function(){}); }); }
 </script>
 </body>
 </html>

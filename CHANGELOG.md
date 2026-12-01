@@ -1,5 +1,8 @@
 # Bắp Mì — các phiên bản
 
+## 1.2.0 · 2026-12-01
+- Phần Nói chuyện và nhận xét phát âm chuyển sang Claude Haiku 5.5: nhanh hơn, rẻ hơn khoảng 40 lần (vài chục nghìn đồng một tháng)
+
 ## 1.1.1 · 2026-12-01
 - Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)
 

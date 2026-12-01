@@ -1,5 +1,5 @@
-// Bắp Mì service worker — bản 1.1.1-202612011441: chạy được cả khi mất mạng (trừ AI)
-const CACHE = 'bapmi-1.1.1-202612011441';
+// Bắp Mì service worker — bản 1.2.0-202612011453: chạy được cả khi mất mạng (trừ AI)
+const CACHE = 'bapmi-1.2.0-202612011453';
 const SHELL = ['./', './index.html', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
