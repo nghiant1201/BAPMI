@@ -1,11 +1,12 @@
-// Bắp Mì service worker — bản 202612011402: chạy được cả khi mất mạng (trừ AI)
-const CACHE = 'bapmi-202612011402';
+// Bắp Mì service worker — bản 1.1.0-202612011433: chạy được cả khi mất mạng (trừ AI)
+const CACHE = 'bapmi-1.1.0-202612011433';
 const SHELL = ['./', './index.html', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.hostname === 'api.anthropic.com') return;           // AI luôn đi mạng
+  if (u.origin === location.origin && /version\.json$/.test(u.pathname)) return;          // kiểm tra bản mới: luôn đi mạng
   if (u.origin === location.origin) {                                                    // vỏ app: dùng bản lưu, cập nhật nền
     e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {
       const net = fetch(e.request).then(r => { if (r.ok) caches.open(CACHE).then(c => c.put(e.request, r.clone())); return r; }).catch(() => hit);

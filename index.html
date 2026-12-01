@@ -11,7 +11,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<script>window.BAPMI_GATE = {"salt": "7eaf9721fd47c5a09e0bb81052e57a94", "iter": 150000, "hash": "9f3be6aff5391c137a50772ca785fc21cdfaeedf67924e8b63f42be063396459"};</script>
 </head>
 <body>
 <meta charset="utf-8">
@@ -85,6 +87,25 @@ select.sm{border:1px solid var(--line); background:var(--surface); border-radius
 .stat .v{font-family:var(--f-display); font-size:24px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums}
 .stat .k{font-size:12.5px; font-weight:600}
 .sync{font-size:12.5px; text-align:center}
+.ver{border:0; background:transparent; font-size:12.5px; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; align-self:center}
+.upd{position:fixed; left:0; right:0; bottom:0; z-index:55; padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 10px); padding-top:10px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); display:flex; justify-content:center}
+.upd>div{background:var(--corn); color:#1A1200; border-radius:16px; padding:12px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; max-width:720px; width:100%; box-shadow:0 10px 30px var(--shadow)}
+.upd .t{font-weight:700; margin-right:auto}
+.upd .btn{border-color:#1A1200}
+body.gated .wrap, body.gated #alarm, body.gated #upd, body.gated .toast{display:none!important}
+.gate{position:fixed; inset:0; z-index:100; background:var(--bg); display:grid; place-items:center;
+  padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.gate-card{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:24px; max-width:380px; width:100%; display:flex; flex-direction:column; gap:12px}
+.gate-t{font-family:var(--f-display); font-size:30px; font-weight:800}
+.gate input{border:1px solid var(--line); border-radius:12px; padding:12px; font-size:18px; background:var(--surface); color:var(--ink)}
+.gate button{border:0; border-radius:12px; padding:12px; font-size:17px; font-weight:700; background:var(--accent); color:var(--accent-ink); cursor:pointer}
+.gate-msg{font-weight:700; min-height:1.4em; margin:0}
+.gate p{margin:0}
+.who{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+.who button{border:2px solid var(--line); background:var(--surface); border-radius:18px; padding:20px; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:6px}
+.who button:hover{border-color:var(--ink)}
+.who .nm{font-family:var(--f-display); font-size:26px; font-weight:800}
 .ears{display:flex; align-items:center; gap:8px; justify-content:center; width:100%; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:8px 12px; font-weight:600; cursor:pointer; font-size:14px}
 .ears .dot{width:10px; height:10px; border-radius:50%; background:var(--line); flex:none}
 .ears .dot.on{background:var(--ok); animation:pulse 1.2s ease-in-out infinite} .ears .dot.warn{background:var(--warn)}
@@ -357,6 +378,7 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:4px 0}
       </div>
       <button type="button" class="ears" id="ears" aria-pressed="false"><span class="dot"></span>Chế độ robot: tắt</button>
       <div class="sync" id="sync">Đang mở…</div>
+      <button type="button" class="ver" id="ver">Phiên bản</button>
     </aside>
 
     <main>
@@ -365,7 +387,7 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:4px 0}
         <button data-v="course" type="button">Giáo trình</button>
         <button data-v="review" type="button">Ôn tập <span class="badge" id="tab-due" hidden>0</span></button>
         <button data-v="pron" type="button">Phát âm</button>
-        <button data-v="chat" type="button">Trò chuyện</button>
+        <button data-v="chat" type="button">Nói chuyện</button>
         <button data-v="robot" type="button">Chế độ robot</button>
         <button data-v="plan" type="button">Lịch & cài đặt</button>
       </nav>
@@ -374,10 +396,42 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:4px 0}
   </div>
 </div>
 <div id="alarm" class="alarm" hidden></div>
+<div id="upd" class="upd" hidden></div>
 
 <script src="data.js"></script>
 <script>
 'use strict';
+/* Số phiên bản: tools\phat_hanh.py tự ghi lại khối dưới mỗi lần phát hành — không sửa tay */
+/* KHÓA BẰNG MÃ GIA ĐÌNH — chỉ bản cài từ github.io: build_pwa chèn window.BAPMI_GATE = {salt, iter, hash} (PBKDF2-SHA256 của mã, mã gốc không nằm trong app).
+   Máy nhập đúng mã một lần thì nhớ (localStorage 'bapmi-gate' = hash); đổi mã ở tools\cau_hinh.json rồi phát hành lại ⇒ mọi máy phải nhập lại.
+   Chỉ để chặn người lạ dùng thử, không phải bảo mật tuyệt đối (ai đọc được mã nguồn vẫn lách được). */
+(function gate(){
+  const G = window.BAPMI_GATE; if (!G || (window.claude && window.claude.use)) return;
+  let ok = false; try { ok = localStorage.getItem('bapmi-gate') === G.hash; } catch(e){}
+  if (ok) return;
+  document.body.classList.add('gated');
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  async function derive(pass){
+    const enc = new TextEncoder(), key = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+    const salt = new Uint8Array(G.salt.match(/../g).map(x => parseInt(x, 16)));
+    return hex(await crypto.subtle.deriveBits({ name:'PBKDF2', hash:'SHA-256', salt, iterations:G.iter }, key, 256));
+  }
+  const box = document.createElement('div'); box.className = 'gate';
+  box.innerHTML = '<form class="gate-card"><div class="gate-t">Bắp Mì</div><p>App học của gia đình Bắp Mì. Nhập <b>mã gia đình</b> để dùng trên máy này (chỉ nhập một lần).</p>' +
+    '<input id="gate-code" type="password" autocomplete="off" placeholder="Mã gia đình" aria-label="Mã gia đình"><button type="submit">Vào app</button><p class="gate-msg" aria-live="polite"></p></form>';
+  document.body.append(box);
+  const f = box.querySelector('form'), inp = box.querySelector('input'), msg = box.querySelector('.gate-msg');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!(window.crypto && crypto.subtle)){ msg.textContent = 'Hãy mở app bằng địa chỉ https:// để nhập mã.'; return; }
+    msg.textContent = 'Đang kiểm tra…';
+    const h = await derive(inp.value.trim().toLowerCase()).catch(() => '');
+    if (h && h === G.hash){ try { localStorage.setItem('bapmi-gate', h); } catch(err){} box.remove(); document.body.classList.remove('gated'); }
+    else { msg.textContent = 'Mã chưa đúng. Hỏi bố mẹ mã gia đình nhé.'; inp.value = ''; }
+  });
+  setTimeout(() => inp.focus(), 100);
+})();
+/*BAN-START*/const APP_VERSION = {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"], "lich_su": [{"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
 /* ============ TIỆN ÍCH ============ */
 const $ = s => document.querySelector(s);
 function h(tag, props, ...kids){
@@ -466,6 +520,20 @@ function fixStore(s){
 let store = fixStore(null);
 try { const raw = localStorage.getItem('bapmi'); if (raw) store = fixStore(JSON.parse(raw)); } catch(e){}
 let state = store.profiles[store.active];
+
+/* ===== TÀI KHOẢN THEO MÁY =====
+   localStorage 'bapmi-device' (riêng từng máy, KHÔNG nằm trong file sao lưu): 'bap' | 'mi' = máy riêng của bạn đó · 'shared' = máy dùng chung · '' = chưa chọn.
+   Máy riêng: chỉ hiện, nhắc, xuất lịch, sao lưu / khôi phục phần của bạn chủ máy. Đổi tài khoản cần mã phụ huynh (nếu đã đặt). */
+function deviceOwner(){ try { return localStorage.getItem('bapmi-device') || ''; } catch(e){ return ''; } }
+function locked(){ return PIDS.includes(deviceOwner()); }
+function myPids(){ return locked() ? [deviceOwner()] : PIDS; }
+function applyDevice(){ if (locked()){ store.active = deviceOwner(); state = store.profiles[store.active]; } }
+function setDevice(v){ try { localStorage.setItem('bapmi-device', v); } catch(e){} if (PIDS.includes(v)){ store.active = v; state = store.profiles[v]; } }
+function pinHash(p){ let x = 5381; for (const c of 'bapmi:' + p) x = ((x << 5) + x + c.charCodeAt(0)) >>> 0; return String(x); }
+function pinSet(){ try { return !!localStorage.getItem('bapmi-pin'); } catch(e){ return false; } }
+function pinOk(p){ try { return localStorage.getItem('bapmi-pin') === pinHash(String(p).trim()); } catch(e){ return false; } }
+let whoUnlocked = false;
+applyDevice();
 let docRef = null, writing = false, dirty = false, saveT = null;
 function saveSoon(){
   store.updatedAt = Date.now();
@@ -690,7 +758,9 @@ const ears = {
     // đổi bạn học
     const who = n.match(/\b(doi|chuyen|cho|la)\s*(sang|qua|cho)?\s*(ban\s*)?(bap|mi)\b/) || n.match(/^(ban\s*)?(bap|mi)$/);
     if (who){
-      const id = who[who.length - 1] === 'mi' ? 'mi' : 'bap'; setProfile(id);
+      const id = who[who.length - 1] === 'mi' ? 'mi' : 'bap';
+      if (locked() && id !== deviceOwner()){ reply(`Máy này là của ${state.name} nhé.`); return; }
+      setProfile(id);
       n = n.replace(who[0], ' ').replace(/\s+/g, ' ').trim();
       if (!/\b(hoc|bai|tiep|on|tro chuyen|noi chuyen|phat am|luyen|danh gia|tieng)\b/.test(n)){ reply(`Chào ${state.name}! Mình học nhé.`); return; }
     }
@@ -882,7 +952,7 @@ function toneChart(){
 
 /* ============ ĐIỀU HƯỚNG ============ */
 let view = 'home';
-const VIEWS = { home:renderHome, course:renderCourse, review:renderReview, pron:renderPron, chat:renderChat, plan:renderPlan, test:renderTest, robot:(root) => renderRobot(root) };
+const VIEWS = { home:renderHome, course:renderCourse, review:renderReview, pron:renderPron, chat:renderChat, plan:renderPlan, test:renderTest, robot:(root) => renderRobot(root), who:(root) => renderWho(root) };
 
 /* ============ ĐÁNH GIÁ NĂNG LỰC (Tiếng Anh) ============
    Thích ứng theo cấp: mỗi cấp 4 câu lấy từ 4 bài của cấp đó (nghe – hiểu từ – mẫu câu – phản xạ hội thoại).
@@ -993,12 +1063,14 @@ function refreshDesk(){
   const n = lessonsOf(lang).length; let p = 0; for (let i=0;i<n;i++) if (lessonPassed(lang,i)) p++;
   $('#st-done').textContent = p + '/' + n;
   $('#lang-en').setAttribute('aria-pressed', lang === 'en'); $('#lang-zh').setAttribute('aria-pressed', lang === 'zh');
-  PIDS.forEach(id => { const b = $('#prof-' + id), p = store.profiles[id]; b.textContent = `${p.name} · lớp ${p.grade}`; b.setAttribute('aria-pressed', store.active === id); });
+  PIDS.forEach(id => { const b = $('#prof-' + id), p = store.profiles[id]; b.textContent = `${p.name} · lớp ${p.grade}`; b.setAttribute('aria-pressed', store.active === id); b.hidden = locked() && id !== deviceOwner(); });
   $('#rate').value = String(state.rate);
+  const vb = $('#ver'); if (vb) vb.textContent = `Phiên bản ${APP_VERSION.ban} · Có gì mới`;
 }
 PIDS.forEach(id => $('#prof-' + id).addEventListener('click', () => setProfile(id)));
 function setProfile(id){
   if (store.active === id) return;
+  if (locked() && id !== deviceOwner()){ toast(`Máy này là tài khoản của ${state.name}. Đổi tài khoản ở Lịch & cài đặt (cần mã phụ huynh).`); return; }
   store.active = id; state = store.profiles[id]; curLesson = null; chat = { li:null, lang:null, msgs:[] };
   saveSoon(); go(view); greet(); robot.mood('happy', 1400);
 }
@@ -1295,60 +1367,100 @@ function renderPron(root){
   root.append(list);
 }
 
-/* ============ TRÒ CHUYỆN ============ */
-let chat = { li: null, lang: null, msgs: [] };
+/* ============ NÓI CHUYỆN VỚI BẮP MÌ (ngoài giáo trình) ============
+   Chủ đề tự do hoặc theo bài. Bé nói bằng micro (hoặc gõ), Bắp Mì đáp bằng giọng, mỗi lượt đưa "câu nên nói" + mẹo phát âm
+   và nút "Luyện đọc câu này" (chấm điểm như phòng phát âm). Chế độ nói liền mạch: Bắp Mì nói xong tự mở micro (bản cài máy). */
+const S_TALK = { type:'object', additionalProperties:false, required:['reply','pinyin','vi','cau_mau','cau_mau_py','sua','phat_am'], properties:{
+  reply:{type:'string'}, pinyin:{type:'string'}, vi:{type:'string'}, cau_mau:{type:'string'}, cau_mau_py:{type:'string'}, sua:{type:'string'}, phat_am:{type:'string'} } };
+const FREE_OPEN = {
+  en: n => ({ t:`Hi ${n}! What do you want to talk about today?`, p:'', vi:`Chào ${n}! Hôm nay bạn muốn nói chuyện về gì?` }),
+  zh: () => ({ t:'你好！今天你想聊什么？', p:'nǐ hǎo! jīn tiān nǐ xiǎng liáo shén me?', vi:'Xin chào! Hôm nay bạn muốn nói chuyện gì?' })
+};
+let chat = { li: null, lang: null, msgs: [], hands: false };
 function renderChat(root){
   const lang = state.lang, LS = lessonsOf(lang);
-  if (chat.lang !== lang || chat.li == null){ chat = { li: Math.min(nextLessonIdx(lang), LS.length - 1), lang, msgs: [] }; }
-  const les = LS[chat.li];
-  if (!chat.msgs.length){ const o = dlgItem(lang, les.d[0]); chat.msgs.push({ r:'bot', t:o.t, p:o.p, vi:o.vi }); }
+  if (chat.lang !== lang || chat.li == null){ chat = { li: -1, lang, msgs: [], hands: chat.hands }; }
+  const free = chat.li < 0, les = free ? null : LS[chat.li];
+  if (!chat.msgs.length){ const o = free ? FREE_OPEN[lang](state.name) : dlgItem(lang, les.d[0]); chat.msgs.push({ r:'bot', t:o.t, p:o.p, vi:o.vi }); }
   let busy = false;
   const list = h('div', {class:'chat', 'aria-live':'polite'});
+  const live = h('div', {class:'live', 'aria-live':'polite'});
   const drawMsgs = () => { list.textContent = '';
-    chat.msgs.forEach(m => { if (m.r === 'me'){ list.append(h('div', {class:'msg me'}, h('div', {class:'t'}, m.t))); return; }
-      list.append(h('div', {class:'msg bot'}, h('div', {class:'t' + (lang === 'zh' ? ' han' : '')}, m.t), m.p ? h('div', null, pyEl(m.p)) : null, m.vi ? h('div', {class:'vi'}, m.vi) : null,
-        m.fix ? h('div', {class:'fix'}, h('b', null, 'Sửa câu của bạn: '), m.fix) : null,
-        h('div', null, h('button', {class:'btn sm', type:'button', onclick: () => say(m.t, lang)}, 'Nghe'))));
+    chat.msgs.forEach(m => {
+      if (m.r === 'me'){ list.append(h('div', {class:'msg me'}, h('div', {class:'t'}, m.t), m.voice ? h('div', {class:'vi'}, 'Bắp Mì nghe được (bằng micro)') : null)); return; }
+      const box = h('div', {class:'msg bot'}, h('div', {class:'t' + (lang === 'zh' ? ' han' : '')}, m.t), m.p ? h('div', null, pyEl(m.p)) : null, m.vi ? h('div', {class:'vi'}, m.vi) : null);
+      if (m.cau){
+        const prac = h('div');
+        box.append(h('div', {class:'fix stack', style:'gap:4px'},
+          h('div', null, h('b', null, m.sua ? 'Câu bạn nên nói: ' : 'Câu của bạn, nói chuẩn là: '), h('span', {class: lang === 'zh' ? 'han' : ''}, m.cau)),
+          m.cau_py ? h('div', null, pyEl(m.cau_py)) : null,
+          m.sua ? h('div', null, h('b', null, 'Sửa: '), m.sua) : null,
+          m.pa ? h('div', null, h('b', null, 'Phát âm: '), m.pa) : null,
+          h('div', {class:'row', style:'gap:6px'}, h('button', {class:'btn sm', type:'button', onclick: () => say(m.cau, lang)}, 'Nghe câu đúng'),
+            h('button', {class:'btn sm', type:'button', onclick: () => { m.open = !m.open; prac.textContent = ''; if (m.open) prac.append(pronPanel(lang, { t:m.cau, p:m.cau_py || '' }, { label:'Luyện đọc câu này' })); }}, m.open ? 'Đóng luyện đọc' : 'Luyện đọc câu này')), prac));
+        if (m.open) prac.append(pronPanel(lang, { t:m.cau, p:m.cau_py || '' }, { label:'Luyện đọc câu này' }));
+      }
+      box.append(h('div', null, h('button', {class:'btn sm', type:'button', onclick: () => say(m.t, lang)}, 'Nghe lại')));
+      list.append(box);
     });
     if (busy) list.append(h('div', {class:'msg bot'}, h('div', null, 'Bắp Mì đang nghĩ…')));
     list.scrollTop = list.scrollHeight; };
-  const ta = h('textarea', {id:'chat-input', rows:2, placeholder: lang === 'en' ? 'Trả lời bằng tiếng Anh (gõ tiếng Việt nếu chưa biết nói, Bắp Mì sẽ dạy)' : 'Trả lời bằng tiếng Trung hoặc pinyin (gõ tiếng Việt nếu chưa biết nói)', 'aria-label':'Câu trả lời của bạn'});
-  const send = async () => {
-    const text = ta.value.trim(); if (!text || busy) return;
-    if (!aiReady()){ toast(STANDALONE ? 'Dán khóa API Claude ở mục Lịch & cài đặt để trò chuyện tự do.' : 'Trò chuyện cần mở trang trên claude.ai khi đã đăng nhập.'); return; }
-    ta.value = ''; chat.msgs.push({ r:'me', t:text }); busy = true; drawMsgs(); robot.mood('think');
+  const ta = h('textarea', {id:'chat-input', rows:2, placeholder: lang === 'en' ? 'Hoặc gõ câu tiếng Anh (gõ tiếng Việt nếu chưa biết nói, Bắp Mì sẽ dạy)' : 'Hoặc gõ tiếng Trung / pinyin (gõ tiếng Việt nếu chưa biết nói)', 'aria-label':'Câu trả lời của bạn'});
+  const bigMic = ibtn('mic', 'Bấm và nói', null, 'primary'); bigMic.style.fontSize = '17px'; bigMic.style.padding = '12px 20px';
+  const listenTurn = () => {   // mở micro cho lượt của bé
+    if (!dict){ toast('Máy này chưa nghe giọng nói được, bạn gõ chữ nhé.'); return; }
+    startMic(lang, bigMic, live, (t, reason) => {
+      live.textContent = '';
+      if (t){ send(t, true); }
+      else if (reason && MIC_ERR[reason]) toast(MIC_ERR[reason]);
+      else if (chat.hands && reason !== 'stopped' && reason !== 'viewer_stopped') live.textContent = 'Bắp Mì chưa nghe thấy gì. Bấm “Bấm và nói” để nói tiếp.';
+    });
+  };
+  bigMic.addEventListener('click', listenTurn);
+  const send = async (textIn, voice) => {
+    const text = (textIn || ta.value).trim(); if (!text || busy) return;
+    if (!aiReady()){ toast(STANDALONE ? 'Dán khóa API Claude ở mục Lịch & cài đặt để nói chuyện với Bắp Mì.' : 'Nói chuyện cần mở trang trên claude.ai khi đã đăng nhập.'); return; }
+    if (!textIn) ta.value = '';
+    chat.msgs.push({ r:'me', t:text, voice: !!voice }); busy = true; drawMsgs(); robot.mood('think');
     const L2 = lang === 'en' ? 'tiếng Anh' : 'tiếng Trung phổ thông';
-    const hist = chat.msgs.slice(-14).map(m => (m.r === 'me' ? 'Người học: ' : 'Bắp Mì: ') + m.t).join('\n');
-    const vocab = les.w.map(w => w[0]).join(', ');
-    const prompt = `Bạn là "Bắp Mì", robot bạn nói chuyện ${L2} vui vẻ, kiên nhẫn của ${state.name}, một bạn nhỏ người Việt học lớp ${state.grade} (khoảng ${state.grade + 5} tuổi). Mục tiêu duy nhất: giúp bé NÓI ĐƯỢC trong tình huống thật. Nội dung luôn an toàn, phù hợp trẻ em; không hỏi thông tin cá nhân như địa chỉ, trường, số điện thoại thật; nếu bé hỏi chuyện không phù hợp thì nhẹ nhàng đưa về chủ đề bài học.
-Tình huống: ${les.t} (${les.goal}). Hãy đóng vai người đối diện phù hợp với tình huống. Từ và mẫu câu người học vừa học: ${vocab}; ${les.s.map(s => s[0]).join(' / ')}.
-Quy tắc: trả lời bằng ${L2}, 1–2 câu ngắn, từ vựng sơ cấp, ưu tiên dùng lại từ và mẫu câu trên; luôn kết thúc bằng một câu hỏi dễ để người học nói tiếp. Nếu người học viết tiếng Việt, hãy dạy cách nói câu đó bằng ${L2} trong "fix" rồi tiếp tục hội thoại. Nếu câu ${L2} của người học sai hoặc chưa tự nhiên, ghi câu đúng kèm giải thích tiếng Việt rất ngắn vào "fix"; nếu đúng thì "fix" để trống.
+    const hist = chat.msgs.slice(-14).map(m => (m.r === 'me' ? 'Bé: ' : 'Bắp Mì: ') + m.t).join('\n');
+    const topic = free ? 'Chủ đề tự do: bé muốn nói gì cũng được (trường lớp, bạn bè, sở thích, con vật, đồ ăn, phim hoạt hình, cuối tuần…). Gợi ý chủ đề vui nếu bé chưa biết nói gì.'
+                       : `Tình huống: ${les.t} (${les.goal}). Đóng vai người đối diện. Từ và mẫu câu bé đã học: ${les.w.map(w => w[0]).join(', ')}; ${les.s.map(s => s[0]).join(' / ')}.`;
+    const prompt = `Bạn là "Bắp Mì", robot bạn nói chuyện ${L2} vui vẻ, kiên nhẫn của ${state.name}, bạn nhỏ người Việt học lớp ${state.grade} (khoảng ${state.grade + 5} tuổi). Mục tiêu: giúp bé NÓI ĐƯỢC và NÓI CHUẨN. Nội dung luôn an toàn, phù hợp trẻ em; không hỏi thông tin cá nhân như địa chỉ, tên trường, số điện thoại thật; chuyện không phù hợp thì nhẹ nhàng đổi sang chủ đề khác.
+${topic}
+${voice ? `Câu cuối của bé do MÁY NHẬN GIỌNG NÓI chuyển thành chữ. Nếu có từ lạ, sai ngữ cảnh hoặc nghe giống từ khác, nhiều khả năng bé phát âm chưa chuẩn: đoán từ bé định nói, rồi ghi vào "phat_am" một mẹo ngắn bằng tiếng Việt (đặt lưỡi, môi, âm cuối, thanh điệu, trọng âm). Nếu nghe ổn thì "phat_am" để trống.` : 'Câu cuối của bé được GÕ bằng chữ; "phat_am" để trống.'}
+Quy tắc trả lời: "reply" bằng ${L2}, 1–2 câu ngắn, từ vựng dễ, kết thúc bằng một câu hỏi dễ để bé nói tiếp. "vi" dịch tiếng Việt của reply.
+"cau_mau" là câu ${L2} chuẩn, tự nhiên cho điều bé muốn nói ở lượt vừa rồi (bé gõ tiếng Việt thì dịch giúp; câu bé đã đúng thì giữ nguyên câu đó). "sua" giải thích lỗi bằng tiếng Việt thật ngắn, để trống nếu câu bé đã đúng.${lang === 'zh' ? ' "pinyin" và "cau_mau_py" là pinyin có dấu, tách âm tiết bằng dấu cách.' : ' "pinyin" và "cau_mau_py" để trống.'}
 Hội thoại:
-${hist}
-JSON gồm: "reply" câu trả lời của Bắp Mì; "pinyin" ${lang === 'zh' ? 'pinyin có dấu, tách âm tiết bằng dấu cách' : 'để trống'}; "vi" dịch tiếng Việt của reply; "fix" như quy tắc trên.`;
+${hist}`;
     try {
-      const r = await askAI(prompt, S_CHAT);
-      chat.msgs.push({ r:'bot', t:String(r.reply || ''), p: lang === 'zh' ? String(r.pinyin || '') : '', vi:String(r.vi || ''), fix:String(r.fix || '') });
-      addXP(3); busy = false; drawMsgs(); robot.mood(r.fix ? null : 'happy', 1200); say(String(r.reply || ''), lang);
+      const r = await askAI(prompt, S_TALK);
+      chat.msgs.push({ r:'bot', t:String(r.reply || ''), p: lang === 'zh' ? String(r.pinyin || '') : '', vi:String(r.vi || ''),
+        cau:String(r.cau_mau || '').trim(), cau_py: lang === 'zh' ? String(r.cau_mau_py || '') : '', sua:String(r.sua || ''), pa:String(r.phat_am || '') });
+      addXP(3); busy = false; drawMsgs(); robot.mood(r.sua || r.phat_am ? null : 'happy', 1200);
+      await say(String(r.reply || ''), lang);
+      if (chat.hands && STANDALONE && view === 'chat') setTimeout(listenTurn, 400);   // nói liền mạch: tới lượt bé
     } catch(e){
-      busy = false; chat.msgs.pop(); ta.value = text; drawMsgs(); robot.mood('sad', 1200);
+      busy = false; chat.msgs.pop(); if (!voice) ta.value = text; drawMsgs(); robot.mood('sad', 1200);
       const c = e && e.code;
-      toast(c === 'rate_limited' ? 'Bắp Mì hơi mệt, chờ chút rồi gửi lại nhé.' : c === 'not_granted' ? 'Trang chưa được phép hỏi AI.' : c === 'bad_key' ? 'Khóa API không đúng, kiểm tra lại ở mục Lịch & cài đặt.' : c === 'refusal' ? 'Bắp Mì không trả lời câu này, bạn hỏi cách khác nhé.' : 'Chưa gửi được, kiểm tra mạng rồi thử lại nhé.');
+      toast(c === 'rate_limited' ? 'Bắp Mì hơi mệt, chờ chút rồi nói lại nhé.' : c === 'not_granted' ? 'Trang chưa được phép hỏi AI.' : c === 'bad_key' ? 'Khóa API không đúng, kiểm tra lại ở mục Lịch & cài đặt.' : c === 'refusal' ? 'Bắp Mì không trả lời câu này, mình nói chuyện khác nhé.' : 'Chưa gửi được, kiểm tra mạng rồi thử lại nhé.');
       if (c === 'not_granted') sample = null;
     }
   };
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); } });
-  const micBtn = ibtn('mic', '', null, ''); micBtn.setAttribute('aria-label', 'Nói bằng micro');
-  micBtn.addEventListener('click', () => { startMic(lang, micBtn, null, (t, reason) => { if (t){ ta.value = (ta.value + ' ' + t).trim(); send(); } else if (reason && MIC_ERR[reason]) toast(MIC_ERR[reason]); }); });
-  const sel = h('select', {id:'chat-topic', class:'sm', 'aria-label':'Chủ đề trò chuyện', onchange: e => { chat = { li: +e.target.value, lang, msgs: [] }; go('chat'); }},
-    ...LS.map((l, k) => h('option', {value:k, selected: k === chat.li ? true : null}, `Bài ${k+1}: ${l.t}`)));
+  const sel = h('select', {id:'chat-topic', class:'sm', 'aria-label':'Chủ đề', onchange: e => { chat = { li: +e.target.value, lang, msgs: [], hands: chat.hands }; go('chat'); }},
+    h('option', {value:-1, selected: free ? true : null}, 'Chủ đề tự do · nói gì cũng được'),
+    ...LS.map((l, k) => h('option', {value:k, selected: k === chat.li ? true : null}, `Theo Bài ${k+1}: ${l.t}`)));
+  const handsBox = h('label', {class:'toggle'}, h('input', {type:'checkbox', id:'chat-hands', checked: chat.hands ? true : null, onchange: e => { chat.hands = e.target.checked; if (chat.hands && STANDALONE) listenTurn(); }}), 'Nói liền mạch (Bắp Mì nói xong tự nghe bạn)');
   root.append(h('div', {class:'panel stack'},
-    h('div', null, h('span', {class:'tag ' + lang}, courseOf(lang).name), h('h1', {class:'h2', style:'margin-top:6px'}, 'Nói chuyện tự do với Bắp Mì')),
-    h('div', null, 'Chọn chủ đề theo bài đã học. Bắp Mì đóng vai người đối diện, đáp ngắn, dịch nghĩa và ', h('b', null, 'sửa câu sai'), ' cho bạn. Không biết nói thì cứ gõ tiếng Việt, Bắp Mì sẽ dạy.'),
-    !aiReady() ? h('div', {class:'note'}, STANDALONE ? 'Muốn trò chuyện tự do, bạn dán khóa API Claude ở mục Lịch & cài đặt. Không có khóa vẫn học, nhập vai và chấm phát âm bình thường.' : 'Trò chuyện cần mở trang trên claude.ai khi đã đăng nhập.') : null,
+    h('div', null, h('span', {class:'tag ' + lang}, LANG_NAME[lang]), h('h1', {class:'h2', style:'margin-top:6px'}, 'Nói chuyện với Bắp Mì')),
+    h('div', null, 'Nói thẳng với Bắp Mì như nói với bạn. Mỗi lượt Bắp Mì trả lời bằng giọng, chỉ ', h('b', null, 'câu bạn nên nói'), ', ', h('b', null, 'mẹo phát âm'), ' nếu nghe chưa chuẩn, và nút ', h('b', null, 'Luyện đọc câu này'), ' để chấm điểm. Chưa biết nói thì nói / gõ tiếng Việt, Bắp Mì dạy.'),
+    !aiReady() ? h('div', {class:'note'}, STANDALONE ? 'Phần này cần khóa API Claude: dán ở mục Lịch & cài đặt. Học bài, nhập vai, chấm phát âm vẫn chạy không cần khóa.' : 'Phần này cần mở trang trên claude.ai khi đã đăng nhập.') : null,
     h('label', {class:'row', style:'gap:8px; font-weight:600'}, 'Chủ đề', sel),
     list,
-    h('div', {class:'compose'}, ta, dict ? micBtn : null, ibtn('send', 'Gửi', send, 'primary')),
+    h('div', {class:'row'}, dict ? bigMic : null, STANDALONE && dict ? handsBox : null), live,
+    !STANDALONE && dict ? h('div', {style:'font-size:13.5px'}, 'Trên claude.ai: bấm “Bấm và nói” mỗi lượt. Bản cài trên máy có chế độ nói liền mạch.') : null,
+    h('div', {class:'compose'}, ta, ibtn('send', 'Gửi', () => send(), '')),
     h('div', {class:'row'}, h('button', {class:'btn sm', type:'button', onclick: () => { chat.msgs = []; go('chat'); }}, 'Bắt đầu lại'))));
   drawMsgs();
 }
@@ -1413,11 +1525,14 @@ function renderPlan(root){
       deskState.append(h('div', null, 'Mở trang này trong ', h('b', null, 'ứng dụng Claude trên máy tính'), ' để thấy nút cài thành app nhắc giờ.'));
     }
   };
+  root.append(accountPanel());
   root.append(h('div', {class:'panel stack'},
     h('h1', {class:'h2'}, `Lịch học của ${state.name}`),
-    h('div', {class:'grid2'}, ...PIDS.map(pid => { const P = store.profiles[pid], n = nextSession(P);
+    h('div', {class:'grid2'}, ...myPids().map(pid => { const P = store.profiles[pid], n = nextSession(P);
       return h('div', {class:'stat', style: pid === store.active ? 'outline:3px solid var(--corn)' : ''}, h('div', {class:'k'}, `${P.name} · lớp ${P.grade} · Anh từ Bài ${startIdx(P, 'en') + 1}, Trung từ Bài ${startIdx(P, 'zh') + 1}`), h('div', {style:'font-weight:700'}, n ? `${n.label} ${n.slot.time} · ${LANG_NAME[n.slot.lang]} ${n.slot.mins} phút` : 'Chưa có lịch'), n ? h('div', {style:'font-size:13px'}, 'còn ' + n.left) : null); })),
-    h('div', null, 'Đang sửa lịch của ', h('b', null, state.name), '. Muốn sửa lịch của bạn kia thì bấm tên bạn ấy ở đầu trang. Robot nhắc cả hai bạn, gọi đúng tên.'),
+    locked()
+      ? h('div', null, 'Máy này là ', h('b', null, `tài khoản riêng của ${state.name}`), `: chỉ có lịch học và giờ nhắc của ${state.name}. Lịch của bạn kia nằm trên máy của bạn ấy.`)
+      : h('div', null, 'Máy dùng chung: đang sửa lịch của ', h('b', null, state.name), '. Muốn sửa lịch của bạn kia thì bấm tên bạn ấy ở đầu trang. Robot nhắc cả hai bạn, gọi đúng tên.'),
     nx ? h('div', {class:'tip'}, 'Buổi học tới: ', h('b', null, `${nx.label} ${nx.slot.time} · ${LANG_NAME[nx.slot.lang]} ${nx.slot.mins} phút`), ` (còn ${nx.left}).`) : h('div', {class:'note'}, 'Chưa có giờ học nào đang bật.'),
     list,
     h('div', {class:'row'}, h('button', {class:'btn', type:'button', onclick: () => { state.schedule.push({ id:'s' + Date.now().toString(36), on:true, days:[1,3,5], time:'21:00', lang: state.lang, mins:15 }); saveSoon(); go('plan'); }}, '+ Thêm giờ học'),
@@ -1455,19 +1570,20 @@ function renderPlan(root){
       h('div', {class:'note'}, 'Tiến độ học lưu trong máy này. Trước khi đổi máy, cài lại app hay xóa dữ liệu trình duyệt, hãy ', h('b', null, 'tải file sao lưu'), ' ở khung dưới.')));
   }
   root.append(backupPanel());
+  root.append(versionPanel());
   drawDesk();
 }
 
 /* ============ SAO LƯU & KHÔI PHỤC TIẾN ĐỘ (cả hai bạn) ============
    File JSON { app:'bapmi', kind:'backup', v, at, store }. Không chứa khóa API. Khôi phục: giữ bản hiện tại để hoàn tác. */
 function progressSummary(st){
-  return PIDS.map(pid => { const P = st.profiles[pid]; if (!P) return '';
+  return myPids().map(pid => { const P = st.profiles[pid]; if (!P) return '';
     const done = lang => Object.keys(P.lessons || {}).filter(k => k.startsWith(lang + '|') && P.lessons[k].st && P.lessons[k].st[4]).length;
     return `${P.name}: Anh qua ${done('en')} bài (bắt đầu Bài ${startIdx(P, 'en') + 1}), Trung qua ${done('zh')} bài, ${Object.keys(P.cards || {}).length} thẻ ôn`; }).filter(Boolean);
 }
 async function downloadBackup(){
   const data = JSON.stringify({ app:'bapmi', kind:'backup', v: store.v, at: new Date().toISOString(), store }, null, 1);
-  const name = `bap-mi-tien-do-${dayKey()}.json`;
+  const name = `bap-mi-tien-do-${locked() ? deaccent(state.name).replace(/\s+/g, '-') + '-' : ''}${dayKey()}.json`;
   const done = () => { store.lastBackup = dayKey(); saveSoon(); toast('Đã tải file sao lưu: ' + name); if (view === 'plan') go('plan'); };
   if (STANDALONE){
     const url = URL.createObjectURL(new Blob([data], { type:'application/json' }));
@@ -1492,11 +1608,13 @@ function backupPanel(){
       if (!b || b.app !== 'bapmi' || !b.store || !b.store.profiles){ msg.append(h('div', { class:'note' }, 'File này không phải file sao lưu của Bắp Mì. Chọn file tên dạng ', h('b', null, 'bap-mi-tien-do-….json'), '.')); return; }
       const incoming = fixStore(JSON.parse(JSON.stringify(b.store)));   // file cũ cũng được nâng cấp qua fixStore, không mất dữ liệu
       msg.append(h('div', { class:'tip stack', style:'gap:6px' }, h('b', null, `File sao lưu lúc ${String(b.at || '').slice(0, 16).replace('T', ' ')}:`), ...progressSummary(incoming).map(t => h('div', null, '• ' + t)),
-        h('div', null, h('b', null, 'Khôi phục sẽ thay tiến độ đang có trên máy này'), ' (bản hiện tại được giữ lại để hoàn tác).'),
+        h('div', null, h('b', null, locked() ? `Khôi phục sẽ thay tiến độ của ${state.name} trên máy này` : 'Khôi phục sẽ thay tiến độ đang có trên máy này'), ' (bản hiện tại được giữ lại để hoàn tác).'),
         h('div', { class:'row' },
           h('button', { class:'btn primary', type:'button', onclick: () => {
             try { localStorage.setItem('bapmi-truoc-khoi-phuc', JSON.stringify(store)); } catch(e){}
-            store = incoming; store.updatedAt = Date.now(); state = store.profiles[store.active]; curLesson = null; chat = { li:null, lang:null, msgs:[] };
+            if (locked()){ const pid = deviceOwner(); store.profiles[pid] = incoming.profiles[pid]; }   // máy riêng: chỉ lấy phần của bạn này
+            else store = incoming;
+            store.updatedAt = Date.now(); state = store.profiles[store.active]; curLesson = null; chat = { li:null, lang:null, msgs:[] };
             saveSoon(); pushRemote(); toast('Đã khôi phục tiến độ.'); go('plan'); greet(); } }, 'Khôi phục'),
           h('button', { class:'btn', type:'button', onclick: () => { msg.textContent = ''; inp.value = ''; } }, 'Hủy'))));
     };
@@ -1518,7 +1636,7 @@ function backupPanel(){
 /* File lịch .ics (chỉ bản cài trên máy; trong claude.ai không tải được loại file này) */
 function downloadICS(){
   const BY = ['SU','MO','TU','WE','TH','FR','SA'], now = new Date(), f = d => d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
-  const ev = PIDS.flatMap(pid => store.profiles[pid].schedule.filter(s => s.on && s.days.length).map(s => Object.assign({ kid: store.profiles[pid].name }, s))).map(s => {
+  const ev = myPids().flatMap(pid => store.profiles[pid].schedule.filter(s => s.on && s.days.length).map(s => Object.assign({ kid: store.profiles[pid].name }, s))).map(s => {
     const [H, M] = s.time.split(':').map(Number); let st = null;
     for (let d=0; d<8 && !st; d++){ const dt = new Date(now); dt.setDate(now.getDate()+d); dt.setHours(H, M, 0, 0); if (s.days.includes(dt.getDay()) && dt > now) st = dt; }
     if (!st) return '';
@@ -1569,9 +1687,9 @@ function fireReminder(s, test, pid){
   box.hidden = false;
   say(msg, 'vi').then(() => say(s.lang === 'en' ? 'Time to study English!' : '该学习中文了！', s.lang));
 }
-function tick(){ // nhắc cho cả hai bạn, dù đang mở hồ sơ nào
+function tick(){ // máy riêng: chỉ nhắc bạn chủ máy · máy dùng chung: nhắc cả hai
   const now = new Date(), dk = dayKey(now), hm = now.getHours()*60 + now.getMinutes();
-  PIDS.forEach(pid => { const P = store.profiles[pid];
+  myPids().forEach(pid => { const P = store.profiles[pid];
     P.schedule.forEach(s => {
       if (!s.on || !s.days.includes(now.getDay())) return;
       const [H, M] = s.time.split(':').map(Number), t = H*60 + M;
@@ -1582,6 +1700,80 @@ function tick(){ // nhắc cho cả hai bạn, dù đang mở hồ sơ nào
 }
 setInterval(tick, 20000);
 
+/* ============ MÁY NÀY CỦA AI? (chọn tài khoản cho máy) ============ */
+function renderWho(root){
+  if (deviceOwner() && pinSet() && !whoUnlocked){   // đã có chủ + có mã phụ huynh: phải nhập mã mới đổi được
+    const pin = h('input', {type:'password', inputmode:'numeric', id:'who-pin', autocomplete:'off', placeholder:'Mã phụ huynh', style:'flex:1 1 160px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface)'});
+    const msg = h('div', {style:'font-weight:700'});
+    root.append(h('div', {class:'panel stack'}, h('h1', {class:'h2'}, 'Đổi tài khoản trên máy này'), h('div', null, 'Cần mã phụ huynh để đổi.'),
+      h('form', {class:'typed', onsubmit: e => { e.preventDefault(); if (pinOk(pin.value)){ whoUnlocked = true; go('who'); } else { msg.textContent = 'Mã chưa đúng.'; pin.value = ''; } }}, pin, h('button', {class:'btn primary', type:'submit'}, 'Mở khóa')), msg,
+      h('div', null, h('button', {class:'btn', type:'button', onclick: () => go('home')}, '← Quay lại'))));
+    return;
+  }
+  const pick = v => { setDevice(v); whoUnlocked = false; curLesson = null; chat = { li:null, lang:null, msgs:[] }; saveSoon(); refreshDesk(); go(ears.on ? 'robot' : 'home'); greet(); robot.mood('happy', 1500);
+    toast(v === 'shared' ? 'Máy này dùng chung cho cả hai bạn.' : `Máy này là tài khoản của ${store.profiles[v].name}.`); };
+  const card = (v, nm, sub) => h('button', {type:'button', onclick: () => pick(v), 'aria-pressed': deviceOwner() === v ? 'true' : null, style: deviceOwner() === v ? 'border-color:var(--corn); border-width:3px' : ''}, h('span', {class:'nm'}, nm), h('span', null, sub));
+  const B = store.profiles.bap, M = store.profiles.mi;
+  root.append(h('div', {class:'panel stack'},
+    h('h1', {class:'h2'}, 'Máy này của ai?'),
+    h('div', {class:'lead'}, 'Chọn một lần cho máy này. Mỗi bạn có ', h('b', null, 'lịch học, giờ nhắc, tiến độ riêng'), '. Máy của bạn nào thì chỉ nhắc giờ học của bạn đó, không lẫn với bạn kia.'),
+    h('div', {class:'who'},
+      card('bap', B.name, `Lớp ${B.grade} · máy riêng của ${B.name}`),
+      card('mi', M.name, `Lớp ${M.grade} · máy riêng của ${M.name}`),
+      card('shared', 'Máy dùng chung', 'Cả hai bạn dùng một máy, bấm tên để đổi, nhắc giờ học của cả hai')),
+    h('div', null, 'Sau này muốn đổi: Lịch & cài đặt → Tài khoản trên máy này', pinSet() ? ' (cần mã phụ huynh).' : '. Nên đặt mã phụ huynh để các con không tự đổi.')));
+}
+function accountPanel(){
+  const own = deviceOwner(), field = (id, ph) => h('input', {type:'password', inputmode:'numeric', id, autocomplete:'off', placeholder:ph, style:'flex:1 1 140px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface)'});
+  const cur = field('pin-cur', 'Mã đang dùng'), nw = field('pin-new', 'Mã mới (4–8 số)'), sw = field('pin-sw', 'Mã phụ huynh'), msg = h('div', {style:'font-weight:700'});
+  return h('div', {class:'panel stack'}, h('h2', {class:'h3'}, 'Tài khoản trên máy này'),
+    h('div', null, own === 'shared' ? ['Máy ', h('b', null, 'dùng chung'), ': cả hai bạn, nhắc giờ học của cả hai.'] : ['Máy ', h('b', null, `riêng của ${state.name}`), `: chỉ có lịch học, giờ nhắc, tiến độ, sao lưu của ${state.name}.`]),
+    pinSet()
+      ? h('form', {class:'typed', onsubmit: e => { e.preventDefault(); if (pinOk(sw.value)){ whoUnlocked = true; go('who'); } else { msg.textContent = 'Mã phụ huynh chưa đúng.'; sw.value = ''; } }}, sw, h('button', {class:'btn', type:'submit'}, 'Đổi tài khoản'))
+      : h('div', null, h('button', {class:'btn', type:'button', onclick: () => { whoUnlocked = true; go('who'); }}, 'Đổi tài khoản')),
+    h('div', {style:'margin-top:4px'}, h('b', null, 'Mã phụ huynh: '), pinSet() ? 'đã đặt' : 'chưa đặt', ' — giữ để các con không tự đổi sang tài khoản của nhau. Mã chỉ lưu trên máy này.'),
+    h('form', {class:'typed', onsubmit: e => { e.preventDefault(); const v = nw.value.trim();
+      if (pinSet() && !pinOk(cur.value)){ msg.textContent = 'Mã đang dùng chưa đúng.'; return; }
+      if (v && !/^\d{4,8}$/.test(v)){ msg.textContent = 'Mã mới gồm 4 đến 8 chữ số.'; return; }
+      try { if (v) localStorage.setItem('bapmi-pin', pinHash(v)); else localStorage.removeItem('bapmi-pin'); } catch(err){}
+      toast(v ? 'Đã đặt mã phụ huynh.' : 'Đã bỏ mã phụ huynh.'); go('plan'); }},
+      pinSet() ? cur : null, nw, h('button', {class:'btn', type:'submit'}, pinSet() ? 'Đổi mã' : 'Đặt mã')), msg);
+}
+
+/* ============ PHIÊN BẢN & CẬP NHẬT ============
+   APP_VERSION ghi trong mã (phat_hanh.py). Bản cài máy hỏi version.json trên GitHub: có bản mới thì hiện thanh "Cập nhật". Tiến độ không mất khi cập nhật. */
+const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let k = 0; k < 3; k++){ const d = (x[k] || 0) - (y[k] || 0); if (d) return d; } return 0; };
+let updInfo = null;
+async function checkUpdate(manual){
+  if (!STANDALONE){ if (manual) toast('Bản trên claude.ai luôn là bản mới nhất.'); return; }
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache:'no-store' }); if (!r.ok) throw 0;
+    const j = await r.json();
+    if (cmpVer(j.ban, APP_VERSION.ban) > 0){ updInfo = j; showUpdate(j); } else if (manual) toast(`Đang dùng bản mới nhất (${APP_VERSION.ban}).`);
+  } catch(e){ if (manual) toast('Chưa kiểm tra được, cần có mạng.'); }
+}
+function doUpdate(){
+  toast('Đang tải bản mới… tiến độ học vẫn giữ nguyên.');
+  const go2 = () => location.reload();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(()=>{}).finally(() => setTimeout(go2, 1800));
+  else go2();
+}
+function showUpdate(j){
+  const box = $('#upd'); box.textContent = '';
+  box.append(h('div', null, h('span', {class:'t'}, `Đã có Bắp Mì bản ${j.ban}${j.ghi_chu && j.ghi_chu[0] ? ': ' + j.ghi_chu[0] : ''}`),
+    h('button', {class:'btn sm', type:'button', onclick: doUpdate}, 'Cập nhật ngay'),
+    h('button', {class:'btn sm', type:'button', onclick: () => { box.hidden = true; }}, 'Để sau')));
+  box.hidden = false;
+}
+function versionPanel(){
+  const rows = [{ ban: APP_VERSION.ban, ngay: APP_VERSION.ngay, ghi_chu: APP_VERSION.ghi_chu }].concat(APP_VERSION.lich_su || []);
+  return h('div', {class:'panel stack', id:'ver-panel'}, h('h2', {class:'h3'}, 'Phiên bản & có gì mới'),
+    h('div', null, 'Đang dùng ', h('b', null, `Bắp Mì ${APP_VERSION.ban}`), ` (phát hành ${APP_VERSION.ngay}).`, updInfo ? [' ', h('b', null, `Đã có bản ${updInfo.ban}.`)] : null),
+    STANDALONE ? h('div', {class:'row'}, h('button', {class:'btn', type:'button', onclick: () => updInfo ? doUpdate() : checkUpdate(true)}, updInfo ? `Cập nhật lên ${updInfo.ban}` : 'Kiểm tra bản mới')) : null,
+    ...rows.map((v, k) => h('div', {class: k ? '' : 'tip'}, h('b', null, `${v.ban} · ${v.ngay}`), h('ul', {style:'margin:4px 0 0; padding-left:20px'}, ...(v.ghi_chu || []).map(t => h('li', null, t))))),
+    h('div', null, 'Cập nhật bài mới, tính năng mới không làm mất tiến độ đã học.'));
+}
+
 /* ============ KHỞI ĐỘNG ============ */
 function greet(){
   const lang = state.lang, i = nextLessonIdx(lang), les = lessonsOf(lang)[i], due = dueCards(lang).length;
@@ -1590,8 +1782,11 @@ function greet(){
 refreshDesk();
 { let robotOn = false; try { robotOn = localStorage.getItem('bapmi-robot') === '1'; } catch(e){}
   const hv = (location.hash || '#home').slice(1);
-  go(robotOn && hv === 'home' ? 'robot' : hv); }   // tablet đặt bàn: mở app là vào màn hình robot
+  go(!deviceOwner() ? 'who' : robotOn && hv === 'home' ? 'robot' : hv); }   // máy chưa chọn chủ: hỏi "Máy này của ai?"; tablet đặt bàn: vào màn hình robot
 greet();
+$('#ver').addEventListener('click', () => { go('plan'); setTimeout(() => { const p = $('#ver-panel'); if (p) p.scrollIntoView({ behavior:'smooth' }); }, 50); });
+setTimeout(() => checkUpdate(false), 3000); setInterval(() => checkUpdate(false), 30 * 60e3);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(false); });
 setSync('Tiến độ đang lưu trên máy này');
 tick();
 
@@ -1615,7 +1810,7 @@ tick();
       const snap = await Promise.race([docRef.get().catch(() => null), timeout]);
       if (snap && snap !== 'timeout' && snap.exists){
         const remote = snap.data();
-        if ((remote.updatedAt || 0) > (store.updatedAt || 0)){ store = fixStore(JSON.parse(JSON.stringify(remote))); state = store.profiles[store.active]; try { localStorage.setItem('bapmi', JSON.stringify(store)); } catch(e){} }
+        if ((remote.updatedAt || 0) > (store.updatedAt || 0)){ store = fixStore(JSON.parse(JSON.stringify(remote))); state = store.profiles[store.active]; applyDevice(); try { localStorage.setItem('bapmi', JSON.stringify(store)); } catch(e){} }
         else if ((store.updatedAt || 0) > (remote.updatedAt || 0)) pushRemote();
         setSync('Tiến độ của cả hai bạn đã lưu vào tài khoản');
       } else if (snap === 'timeout') setSync('Chưa kết nối được tài khoản, đang lưu trên máy này');
@@ -1627,7 +1822,7 @@ tick();
 </script>
 
 <script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612011402').catch(function(){}); }); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.1.0-202612011433').catch(function(){}); }); }
 </script>
 </body>
 </html>

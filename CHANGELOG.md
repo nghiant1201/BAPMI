@@ -1,0 +1,11 @@
+# Bắp Mì — các phiên bản
+
+## 1.1.0 · 2026-12-01
+- Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh
+- Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm
+- Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê
+- Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)
+
+## 1.0.0 · 2026-12-01
+- Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm
+- Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ
