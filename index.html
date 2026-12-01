@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<script>window.BAPMI_GATE = {"salt": "4ad51391ca34a1be598dadda23fc7186", "iter": 150000, "hash": "556478bb0555e727e862898eac975c9c1b2147a55fc4c4e46425ab69317fda8e"};</script>
+<script>window.BAPMI_GATE = {"salt": "e801f43e8276e5f8af4716c5a7522e98", "iter": 150000, "hash": "be8a027ac445f952c83c847a60df1d7d360cd1f41a4e9e550823ccffd37b4c20"};</script>
 </head>
 <body>
 <meta charset="utf-8">
@@ -120,6 +120,16 @@ body.robot-full svg.robot{width:min(72vw, 400px)}
 body.robot-full .bubble{font-size:21px; text-align:center}
 body.robot-full .bubble::before{top:-8px; left:50%; margin-left:-8px; border:8px solid transparent; border-top:0; border-bottom-color:var(--soft)}
 body.robot-full .stats{display:none}
+.tkb-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.tkb-grid{display:grid; grid-template-columns:repeat(7, minmax(118px, 1fr)); gap:8px; min-width:860px}
+.tkb-col{background:var(--soft); border-radius:12px; padding:8px; display:flex; flex-direction:column; gap:6px}
+.tkb-col.today{outline:3px solid var(--corn)}
+.tkb-th{font-weight:800; font-family:var(--f-display)}
+.tkb-it{background:var(--surface); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; font-size:13.5px; border-left:4px solid var(--line)}
+.tkb-it.anh{border-left-color:var(--en)} .tkb-it.trung{border-left-color:var(--zh)} .tkb-it.khac{border-left-color:var(--corn)}
+.tkb-free{font-size:13px; font-weight:600}
+.tkb-row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:8px}
+.tkb-row input[type=time], .tkb-row input[type=text]{border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:var(--surface); color:var(--ink)}
 .cmds{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px}
 .cmds div{background:var(--soft); border-radius:12px; padding:8px 12px} .cmds b{display:block}
 
@@ -434,7 +444,7 @@ function gate(){
   });
   setTimeout(() => inp.focus(), 100);
 }
-/*BAN-START*/const APP_VERSION = {"ban": "1.3.1", "ngay": "2026-12-01", "ghi_chu": ["Đổi mã gia đình: mọi máy nhập mã mới một lần"], "lich_su": [{"ban": "1.3.0", "ngay": "2026-12-01", "ghi_chu": ["Chọn mẫu AI cho phần Nói chuyện: Claude Haiku 5.5 hoặc Gemini (dùng khóa Google AI Studio của bố mẹ, app tự lấy danh sách mẫu, mẫu Pro xếp đầu)", "Hướng dẫn nối AI ngay lúc cài: mỗi máy dán khóa một lần"]}, {"ban": "1.2.0", "ngay": "2026-12-01", "ghi_chu": ["Phần Nói chuyện và nhận xét phát âm chuyển sang Claude Haiku 5.5: nhanh hơn, rẻ hơn khoảng 40 lần (vài chục nghìn đồng một tháng)"]}, {"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"]}, {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}, {"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
+/*BAN-START*/const APP_VERSION = {"ban": "1.4.0", "ngay": "2026-12-01", "ghi_chu": ["Thời khóa biểu từ ảnh: chụp hoặc chọn ảnh, Bắp Mì đọc ra từng buổi theo Thứ 2 … Chủ nhật, xem lại và sửa trước khi lưu (riêng từng bạn)", "Lớp Tiếng Anh / Tiếng Trung buổi tối, cuối tuần tự thêm vào lịch nhắc (nhắc trước 15 phút); gợi ý giờ tự học vào chỗ trống"], "lich_su": [{"ban": "1.3.1", "ngay": "2026-12-01", "ghi_chu": ["Đổi mã gia đình: mọi máy nhập mã mới một lần"]}, {"ban": "1.3.0", "ngay": "2026-12-01", "ghi_chu": ["Chọn mẫu AI cho phần Nói chuyện: Claude Haiku 5.5 hoặc Gemini (dùng khóa Google AI Studio của bố mẹ, app tự lấy danh sách mẫu, mẫu Pro xếp đầu)", "Hướng dẫn nối AI ngay lúc cài: mỗi máy dán khóa một lần"]}, {"ban": "1.2.0", "ngay": "2026-12-01", "ghi_chu": ["Phần Nói chuyện và nhận xét phát âm chuyển sang Claude Haiku 5.5: nhanh hơn, rẻ hơn khoảng 40 lần (vài chục nghìn đồng một tháng)"]}, {"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"]}, {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}, {"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
 gate();   // màn hình mã gia đình (cần APP_VERSION để hiện số phiên bản)
 /* ============ TIỆN ÍCH ============ */
 const $ = s => document.querySelector(s);
@@ -491,7 +501,7 @@ const ckey = (lang, lid, word) => lang + '|' + lid + '|' + word;
 /* ============ TRẠNG THÁI & LƯU: mỗi bạn nhỏ 1 hồ sơ ============ */
 function defaults(){
   return { name:'Bắp', grade:6, lang:'en', rate:1, goal:10, streak:0, lastDay:'', days:{}, cards:{}, lessons:{},
-    start:{ en:'', zh:'' }, placed:{}, schedule:[], fired:{}, snooze:0, snoozeId:'' };
+    start:{ en:'', zh:'' }, placed:{}, schedule:[], fired:{}, snooze:0, snoozeId:'', tkb:null };
 }
 function newProfile(id){
   const p = defaults();
@@ -842,10 +852,10 @@ const aiProvider = () => lsGet('bapmi-ai') || 'claude';
 const gKey = () => lsGet('bapmi-gkey'), gModel = () => lsGet('bapmi-gmodel');
 const aiReady = () => !!sample || (STANDALONE && (aiProvider() === 'gemini' ? !!(gKey() && gModel()) : !!apiKey()));
 const aiName = () => sample || aiProvider() !== 'gemini' ? 'Claude Haiku 5.5' : 'Gemini (' + gModel() + ')';
-async function askGemini(prompt, schema){
+async function askGemini(prompt, schema, img){
   const key = gKey(), model = gModel().replace(/^models\//, ''); if (!key || !model) throw { code:'no_key' };
   const keys = Object.keys(schema.properties);
-  const body = JSON.stringify({ contents:[{ role:'user', parts:[{ text: prompt + '\n\nChỉ trả về MỘT đối tượng JSON, đúng các khóa: ' + keys.join(', ') + '. Mô tả kiểu: ' + JSON.stringify(schema.properties) }] }],
+  const body = JSON.stringify({ contents:[{ role:'user', parts:[...(img ? [{ inlineData:{ mimeType: img.mime, data: img.b64 } }] : []), { text: prompt + '\n\nChỉ trả về MỘT đối tượng JSON, đúng các khóa: ' + keys.join(', ') + '. Mô tả kiểu: ' + JSON.stringify(schema.properties) }] }],
     generationConfig:{ responseMimeType:'application/json' } });
   const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
     { method:'POST', headers:{ 'content-type':'application/json', 'x-goog-api-key': key }, body });
@@ -874,7 +884,7 @@ async function listGeminiModels(key){
     .map(m => ({ id: m.name.replace(/^models\//, ''), label: m.displayName || m.name.replace(/^models\//, '') }))
     .sort((a, b) => (/pro/i.test(b.id) - /pro/i.test(a.id)) || b.id.localeCompare(a.id, 'en', { numeric:true }));
 }
-const AI_ERR = { bad_key:'Khóa AI không đúng, kiểm tra lại ở mục Lịch & cài đặt.', gemini_billing:'Mẫu Gemini này cần bật thanh toán trong Google AI Studio (Pro không có gói miễn phí). Chọn mẫu khác hoặc bật thanh toán.', gemini_model:'Không tìm thấy mẫu Gemini đã chọn, vào Lịch & cài đặt lấy lại danh sách mẫu.', rate_limited:'Bắp Mì hơi mệt (hết lượt tạm thời), chờ chút rồi nói lại nhé.', refusal:'Bắp Mì không trả lời câu này, mình nói chuyện khác nhé.', not_granted:'Trang chưa được phép hỏi AI.' };
+const AI_ERR = { no_vision:'Chỗ này chưa gửi ảnh cho AI được. Dùng bản cài trên điện thoại / iPad (có khóa AI) để đọc ảnh thời khóa biểu.', no_key:'Cần khóa AI: vào Lịch & cài đặt → Mẫu AI để dán khóa.', bad_key:'Khóa AI không đúng, kiểm tra lại ở mục Lịch & cài đặt.', gemini_billing:'Mẫu Gemini này cần bật thanh toán trong Google AI Studio (Pro không có gói miễn phí). Chọn mẫu khác hoặc bật thanh toán.', gemini_model:'Không tìm thấy mẫu Gemini đã chọn, vào Lịch & cài đặt lấy lại danh sách mẫu.', rate_limited:'Bắp Mì hơi mệt (hết lượt tạm thời), chờ chút rồi nói lại nhé.', refusal:'Bắp Mì không trả lời câu này, mình nói chuyện khác nhé.', not_granted:'Trang chưa được phép hỏi AI.' };
 function aiPanel(){
   const inp = (id, ph, val) => h('input', {type:'password', id, autocomplete:'off', placeholder:ph, value:val, style:'flex:1 1 220px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface)'});
   const ck = inp('api-key', 'sk-ant-…', apiKey()), gk = inp('gem-key', 'Khóa Google AI Studio (AIza…)', gKey());
@@ -905,16 +915,23 @@ function aiPanel(){
 /* Mẫu AI: Claude Haiku 5.5 (anh chốt 01/12/2026 — rẻ ~40 lần Opus, đủ tốt cho nói chuyện với trẻ em).
    Haiku 5.5: không có fallback phía máy chủ (không gửi `fallbacks`), suy nghĩ thích ứng bật sẵn ⇒ effort 'low', đọc khối theo `type`. */
 const AI_MODEL = 'claude-haiku-5-5';
-async function askAI(prompt, schema){
-  if (sample) return sample.json(prompt + '\nChỉ trả về JSON đúng dạng: ' + JSON.stringify(schema.properties), { model:AI_MODEL, modelTier:'quick', effort:'low', cache:false });
-  if (aiProvider() === 'gemini') return askGemini(prompt, schema);
+/* img (không bắt buộc) = { mime, b64 } — ảnh đã thu nhỏ, dùng cho đọc thời khóa biểu */
+async function askAI(prompt, schema, img){
+  if (sample){
+    const opts = { model:AI_MODEL, modelTier:'quick', effort:'low', cache:false };
+    if (img){ const lim = await sample.limits().catch(() => null); if (!lim || !lim.images) throw { code:'no_vision' };
+      const bin = atob(img.b64), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+      opts.images = [new Blob([u8], { type: img.mime })]; }
+    return sample.json(prompt + '\nChỉ trả về JSON đúng dạng: ' + JSON.stringify(schema.properties), opts);
+  }
+  if (aiProvider() === 'gemini') return askGemini(prompt, schema, img);
   const key = apiKey(); if (!key) throw { code:'no_key' };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method:'POST',
     headers:{ 'content-type':'application/json', 'x-api-key': key, 'anthropic-version':'2026-10-21', 'anthropic-dangerous-direct-browser-access':'true' },
     body: JSON.stringify({ model:AI_MODEL, max_tokens:2048,
       output_config:{ effort:'low', format:{ type:'json_schema', schema } },
-      messages:[{ role:'user', content: prompt }] })
+      messages:[{ role:'user', content: img ? [{ type:'image', source:{ type:'base64', media_type: img.mime, data: img.b64 } }, { type:'text', text: prompt }] : prompt }] })
   });
   if (res.status === 401) throw { code:'bad_key' };
   if (res.status === 429) throw { code:'rate_limited' };
@@ -1540,6 +1557,175 @@ ${hist}`;
   drawMsgs();
 }
 
+/* ============ THỜI KHÓA BIỂU TỪ ẢNH ============
+   Chụp / chọn ảnh → thu nhỏ (≤1600px, JPEG) → AI đọc (askAI kèm ảnh) → bảng sửa theo Thứ 2…CN → lưu state.tkb (riêng từng bạn)
+   → buổi Tiếng Anh / Tiếng Trung có ✓ "Nhắc" thành lịch nhắc (nhắc trước 15 phút) · gợi ý giờ tự học vào chỗ trống.
+   Thứ: 2..7, 8 = Chủ nhật (JS getDay: Thứ 2 = 1, CN = 0). */
+const THU = { 2:'Thứ 2', 3:'Thứ 3', 4:'Thứ 4', 5:'Thứ 5', 6:'Thứ 6', 7:'Thứ 7', 8:'Chủ nhật' };
+const thuToJs = t => t === 8 ? 0 : t - 1;
+const LOAI = { truong:'Ở trường', anh:'Tiếng Anh', trung:'Tiếng Trung', khac:'Khác' };
+const BUOI_HET = { 'sáng':690, 'chiều':1020, 'tối':1230 };   // không ghi giờ: coi bận tới 11:30 / 17:00 / 20:30
+const S_TKB = { type:'object', additionalProperties:false, required:['buoi','ghi_chu'], properties:{
+  buoi:{ type:'array', items:{ type:'object', additionalProperties:false, required:['thu','buoi','bat_dau','ket_thuc','mon','loai'], properties:{
+    thu:{ type:'integer' }, buoi:{ type:'string', enum:['sáng','chiều','tối'] }, bat_dau:{ type:'string' }, ket_thuc:{ type:'string' }, mon:{ type:'string' },
+    loai:{ type:'string', enum:['truong','anh','trung','khac'] } } } },
+  ghi_chu:{ type:'string' } } };
+// tự đánh dấu Nhắc: chỉ lớp Tiếng Anh / Tiếng Trung buổi tối hoặc cuối tuần (lớp trung tâm), không nhắc tiết trên lớp ở trường
+const autoNhac = x => (x.loai === 'anh' || x.loai === 'trung') && (x.buoi === 'tối' || x.thu >= 7 || (hm2m(x.bat_dau) ?? 0) >= 1020);
+const hm2m = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+const m2hm = m => pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60);
+function normItem(x){
+  const t = Math.round(+x.thu); const okT = s => (hm2m(s) != null ? m2hm(hm2m(s)) : '');
+  const loai = LOAI[x.loai] ? x.loai : 'truong';
+  const it = { thu: t >= 2 && t <= 8 ? t : 2, buoi: BUOI_HET[x.buoi] ? x.buoi : 'sáng', bat_dau: okT(x.bat_dau), ket_thuc: okT(x.ket_thuc), mon: String(x.mon || '').slice(0, 60), loai };
+  it.nhac = x.nhac != null ? !!x.nhac : autoNhac(it);
+  return it;
+}
+const sortItems = a => a.slice().sort((p, q) => p.thu - q.thu || (hm2m(p.bat_dau) ?? BUOI_HET[p.buoi] - 600) - (hm2m(q.bat_dau) ?? BUOI_HET[q.buoi] - 600));
+function shrinkImage(file, max = 1600){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)); const c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); const d = c.toDataURL('image/jpeg', 0.85); res({ mime:'image/jpeg', b64: d.split(',')[1], url: d }); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    im.src = url;
+  });
+}
+let tkbDraft = null, tkbPhoto = null;   // bảng đang sửa (chưa lưu) + ảnh vừa chụp
+function tkbPanel(){
+  const panel = h('div', {class:'panel stack', id:'tkb-panel'});
+  const add = (...xs) => xs.forEach(x => { if (x != null && x !== false) panel.append(x); });   // bỏ qua null (append gốc in chữ "null")
+  const camIn = h('input', {type:'file', accept:'image/*', capture:'environment', id:'tkb-cam', hidden:true});
+  const picIn = h('input', {type:'file', accept:'image/*', id:'tkb-pic', hidden:true});
+  const status = h('div', {style:'font-weight:700', 'aria-live':'polite'});
+  const onFile = async inp => {
+    const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+    if (!aiReady()){ status.textContent = AI_ERR.no_key; return; }
+    status.textContent = 'Bắp Mì đang đọc thời khóa biểu…'; robot.mood('think'); robot.say('Để mình đọc thời khóa biểu nhé…');
+    try {
+      const img = await shrinkImage(f); tkbPhoto = img.url;
+      const prompt = `Đây là ảnh thời khóa biểu của ${state.name} (học sinh lớp ${state.grade}, Việt Nam). Hãy đọc TẤT CẢ các buổi / tiết học có trong ảnh.
+- "thu": 2..7 cho Thứ Hai..Thứ Bảy, 8 cho Chủ nhật.
+- "buoi": sáng / chiều / tối.
+- "bat_dau", "ket_thuc": giờ dạng HH:MM (24 giờ) nếu ảnh có ghi giờ; nếu ảnh chỉ ghi tiết (Tiết 1, 2…) mà không có giờ thì để trống "" và ghi "Tiết n · " ở đầu "mon".
+- "mon": tên môn / hoạt động đúng như trong ảnh (tiếng Việt).
+- "loai": "anh" nếu là Tiếng Anh / Anh văn / English; "trung" nếu là Tiếng Trung / Hoa văn / Chinese; "khac" cho hoạt động ngoài giờ (bơi, đàn, vẽ, võ…); "truong" cho các môn ở trường còn lại.
+Không bịa buổi không có trong ảnh. Ảnh không phải thời khóa biểu thì "buoi" là [] và "ghi_chu" nói ngắn lý do. "ghi_chu" ghi chỗ nào đọc không chắc (tiếng Việt, ngắn).`;
+      const r = await askAI(prompt, S_TKB, img);
+      const items = (r.buoi || []).map(normItem);
+      robot.mood(items.length ? 'happy' : 'sad', 1500);
+      if (!items.length){ status.textContent = 'Chưa đọc được buổi nào. ' + (r.ghi_chu || 'Chụp lại rõ hơn, thẳng góc nhé.'); return; }
+      tkbDraft = sortItems(items); tkbDraft.note = r.ghi_chu || '';
+      robot.say(`Mình đọc được ${items.length} buổi. Bạn xem lại rồi bấm Lưu nhé!`); draw();
+    } catch(e){ robot.mood('sad', 1200); status.textContent = (e && AI_ERR[e.code]) || 'Chưa đọc được ảnh, kiểm tra mạng rồi thử lại nhé.'; }
+  };
+  camIn.addEventListener('change', () => onFile(camIn)); picIn.addEventListener('change', () => onFile(picIn));
+  const photoBtns = () => h('div', {class:'row'},
+    h('button', {class:'btn primary', type:'button', onclick: () => camIn.click()}, 'Chụp ảnh thời khóa biểu'),
+    h('button', {class:'btn', type:'button', onclick: () => picIn.click()}, 'Chọn ảnh có sẵn'));
+  const draw = () => {
+    panel.textContent = '';
+    add(h('h2', {class:'h3'}, `Thời khóa biểu của ${state.name}`), camIn, picIn);
+    if (tkbDraft) return drawEditor();
+    const T = state.tkb;
+    if (!T || !T.items || !T.items.length){
+      add(h('div', null, 'Chụp ảnh thời khóa biểu ở trường hoặc lịch học trung tâm (hoặc chọn ảnh có sẵn, ảnh nhóm lớp gửi). Bắp Mì đọc ra từng buổi theo ', h('b', null, 'Thứ 2 … Chủ nhật'), ', bạn xem lại rồi lưu. Lớp Tiếng Anh / Tiếng Trung sẽ được nhắc giờ, và Bắp Mì gợi ý giờ tự học vào chỗ trống.'),
+        h('div', {style:'font-size:13.5px'}, 'Cần khóa AI (Lịch & cài đặt → Mẫu AI). Ảnh được gửi tới AI để đọc.'), photoBtns(), status);
+      return;
+    }
+    // lưới theo thứ
+    const grid = h('div', {class:'tkb-grid'});
+    [2,3,4,5,6,7,8].forEach(t => {
+      const its = sortItems(T.items).filter(x => x.thu === t);
+      grid.append(h('div', {class:'tkb-col' + (thuToJs(t) === new Date().getDay() ? ' today' : '')}, h('div', {class:'tkb-th'}, THU[t]),
+        ...(its.length ? its.map(x => h('div', {class:'tkb-it ' + x.loai}, h('b', null, x.bat_dau ? `${x.bat_dau}${x.ket_thuc ? '–' + x.ket_thuc : ''}` : x.buoi), h('span', null, x.mon || LOAI[x.loai])))
+                       : [h('div', {class:'tkb-free'}, 'Trống')])));
+    });
+    let delArm = false;
+    const del = h('button', {class:'btn sm', type:'button', onclick: () => { if (!delArm){ delArm = true; del.textContent = 'Bấm lần nữa để xóa'; return; } state.tkb = null; saveSoon(); toast('Đã xóa thời khóa biểu.'); go('plan'); }}, 'Xóa thời khóa biểu');
+    add(h('div', {style:'font-size:13.5px'}, `Cập nhật ${T.at}. Màu xanh: Tiếng Anh · đỏ: Tiếng Trung · vàng: hoạt động khác.`),
+      h('div', {class:'tkb-wrap'}, grid),
+      h('div', {class:'row'}, h('button', {class:'btn', type:'button', onclick: () => { tkbDraft = sortItems(T.items.map(x => normItem(Object.assign({}, x, { nhac:false })))); tkbPhoto = null; draw(); }}, 'Sửa'), del),
+      photoBtns(), status, suggestBox());
+  };
+  const drawEditor = () => {
+    const D = tkbDraft;
+    add(h('div', null, h('b', null, 'Xem lại trước khi lưu. '), 'Sửa chỗ đọc sai, bỏ dòng thừa, thêm dòng thiếu. Đánh dấu ', h('b', null, 'Nhắc'), ' cho lớp muốn Bắp Mì nhắc giờ (nhắc trước 15 phút, chỉ với Tiếng Anh / Tiếng Trung có giờ bắt đầu).'),
+      D.note ? h('div', {class:'note'}, 'Bắp Mì ghi chú: ' + D.note) : null,
+      tkbPhoto ? h('details', null, h('summary', {style:'cursor:pointer; font-weight:600'}, 'Xem ảnh vừa chụp'), h('img', {src: tkbPhoto, alt:'Ảnh thời khóa biểu', style:'max-width:100%; border-radius:12px; margin-top:6px'})) : null);
+    const list = h('div', {class:'stack', style:'gap:8px'}); let lastT = 0;
+    D.forEach((x, k) => {
+      if (x.thu !== lastT){ lastT = x.thu; list.append(h('div', {class:'h3', style:'font-size:16px; margin-top:6px'}, THU[x.thu])); }
+      const set = (f, v, redraw) => { x[f] = v; if (f === 'loai' || f === 'buoi' || f === 'thu') x.nhac = autoNhac(x); if (redraw){ tkbDraft = sortItems(D); tkbDraft.note = D.note; draw(); } };
+      const sel = (opts, val, f, redraw, label) => h('select', {class:'sm', 'aria-label':label, onchange: e => set(f, f === 'thu' ? +e.target.value : e.target.value, redraw)}, ...Object.entries(opts).map(([v, t]) => h('option', {value:v, selected: String(val) === v ? true : null}, t)));
+      list.append(h('div', {class:'tkb-row'},
+        sel(THU, x.thu, 'thu', true, 'Thứ'), sel({ 'sáng':'Sáng', 'chiều':'Chiều', 'tối':'Tối' }, x.buoi, 'buoi', false, 'Buổi'),
+        h('input', {type:'time', value:x.bat_dau, 'aria-label':'Bắt đầu', onchange: e => set('bat_dau', e.target.value, true)}), '–',
+        h('input', {type:'time', value:x.ket_thuc, 'aria-label':'Kết thúc', onchange: e => set('ket_thuc', e.target.value, false)}),
+        h('input', {type:'text', value:x.mon, placeholder:'Môn / hoạt động', 'aria-label':'Môn', style:'flex:1 1 140px; min-width:0', oninput: e => set('mon', e.target.value, false)}),
+        sel(LOAI, x.loai, 'loai', true, 'Loại'),
+        (x.loai === 'anh' || x.loai === 'trung') ? h('label', {class:'toggle'}, h('input', {type:'checkbox', checked: x.nhac ? true : null, onchange: e => set('nhac', e.target.checked, false)}), 'Nhắc') : null,
+        h('button', {class:'btn sm', type:'button', 'aria-label':'Bỏ dòng này', onclick: () => { D.splice(k, 1); draw(); }}, 'Bỏ')));
+    });
+    add(list, h('div', {class:'row'},
+      h('button', {class:'btn sm', type:'button', onclick: () => { D.push(normItem({ thu: lastT || 2, buoi:'chiều', bat_dau:'', ket_thuc:'', mon:'', loai:'truong' })); tkbDraft = sortItems(D); tkbDraft.note = D.note; draw(); }}, '+ Thêm buổi')),
+      h('div', {class:'row'},
+        h('button', {class:'btn primary', type:'button', onclick: saveDraft}, 'Lưu thời khóa biểu'),
+        h('button', {class:'btn', type:'button', onclick: () => { tkbDraft = null; tkbPhoto = null; draw(); }}, 'Hủy')), status);
+  };
+  const saveDraft = () => {
+    const items = tkbDraft.filter(x => x.mon || x.bat_dau);
+    state.tkb = { items: items.map(({ nhac, ...x }) => x), at: dayKey() };
+    // lớp Tiếng Anh / Tiếng Trung có ✓ Nhắc ⇒ lịch nhắc (gộp các thứ cùng giờ, cùng môn)
+    const groups = {};
+    items.filter(x => x.nhac && (x.loai === 'anh' || x.loai === 'trung') && hm2m(x.bat_dau) != null).forEach(x => {
+      const lang = x.loai === 'anh' ? 'en' : 'zh', st = hm2m(x.bat_dau), en = hm2m(x.ket_thuc);
+      const time = m2hm(Math.max(0, st - 15)), mins = en && en > st ? Math.min(120, en - st) : 45, key = lang + time + mins;
+      (groups[key] = groups[key] || { lang, time, mins, days: new Set() }).days.add(thuToJs(x.thu));
+    });
+    let added = 0;
+    Object.values(groups).forEach((g, k) => {
+      const same = state.schedule.find(s => s.lang === g.lang && s.time === g.time && s.mins === g.mins);
+      if (same){ g.days.forEach(d => { if (!same.days.includes(d)){ same.days.push(d); added++; } }); same.on = true; }
+      else { state.schedule.push({ id:'tkb' + Date.now().toString(36) + k, on:true, days:[...g.days], time:g.time, lang:g.lang, mins:g.mins }); added += g.days.size; }
+    });
+    tkbDraft = null; tkbPhoto = null; saveSoon();
+    toast(`Đã lưu thời khóa biểu${added ? `, thêm ${added} buổi nhắc học` : ''}.`); robot.mood('happy', 1500); go('plan');
+  };
+  // gợi ý giờ tự học vào chỗ trống
+  const suggestBox = () => {
+    const T = state.tkb; if (!T) return null;
+    const rows = [];
+    [2,3,4,5,6,7,8].forEach(t => {
+      const js = thuToJs(t);
+      if (state.schedule.some(s => s.on && s.days.includes(js))) return;   // đã có giờ học với Bắp Mì
+      const its = T.items.filter(x => x.thu === t);
+      const busy = its.map(x => hm2m(x.ket_thuc) ?? BUOI_HET[x.buoi]).filter(v => v != null);
+      const has = b => its.some(x => x.buoi === b);
+      let at;
+      if (t >= 7 && !has('sáng')) at = 540;                        // cuối tuần sáng trống: 9:00
+      else if (t >= 7 && !has('chiều')) at = 900;                  // 15:00
+      else { const end = Math.max(1170, ...busy.map(v => v + 60)); at = Math.ceil(end / 30) * 30; }   // tối: ≥ 19:30, sau buổi cuối 1 tiếng
+      if (at > 1260) return;                                       // quá 21:00 thì thôi
+      rows.push({ t, js, time: m2hm(at), lang: (t % 2 === 0) ? 'en' : 'zh', pick: true });
+    });
+    if (!rows.length) return h('div', {class:'tip'}, 'Ngày nào cũng đã có giờ học với Bắp Mì rồi.');
+    const box = h('div', {class:'stack', style:'gap:6px'});
+    box.append(h('div', {class:'h3', style:'font-size:16px'}, 'Gợi ý giờ tự học với Bắp Mì (20 phút)'), h('div', {style:'font-size:13.5px'}, 'Xếp vào chỗ trống, không trùng giờ học ở trường / trung tâm. Bỏ chọn ngày không muốn, đổi môn nếu cần.'));
+    rows.forEach(r => box.append(h('div', {class:'row', style:'gap:8px'},
+      h('label', {class:'toggle'}, h('input', {type:'checkbox', checked:true, onchange: e => { r.pick = e.target.checked; }}), h('b', null, `${THU[r.t]} ${r.time}`)),
+      h('select', {class:'sm', 'aria-label':'Môn', onchange: e => { r.lang = e.target.value; }}, h('option', {value:'en', selected: r.lang === 'en' ? true : null}, 'Tiếng Anh'), h('option', {value:'zh', selected: r.lang === 'zh' ? true : null}, 'Tiếng Trung')))));
+    box.append(h('div', null, h('button', {class:'btn primary', type:'button', onclick: () => {
+      let n = 0; rows.filter(r => r.pick).forEach((r, k) => { state.schedule.push({ id:'gy' + Date.now().toString(36) + k, on:true, days:[r.js], time:r.time, lang:r.lang, mins:20 }); n++; });
+      saveSoon(); toast(n ? `Đã thêm ${n} giờ tự học vào lịch nhắc.` : 'Chưa chọn giờ nào.'); go('plan'); }}, 'Thêm giờ đã chọn vào lịch nhắc')));
+    return box;
+  };
+  draw();
+  return panel;
+}
+
 /* ============ LỊCH HỌC & NHẮC ============ */
 function nextSession(P){
   P = P || state; const now = new Date(); let best = null;
@@ -1601,6 +1787,7 @@ function renderPlan(root){
     }
   };
   root.append(accountPanel());
+  root.append(tkbPanel());
   root.append(h('div', {class:'panel stack'},
     h('h1', {class:'h2'}, `Lịch học của ${state.name}`),
     h('div', {class:'grid2'}, ...myPids().map(pid => { const P = store.profiles[pid], n = nextSession(P);
@@ -1894,7 +2081,7 @@ tick();
 </script>
 
 <script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.3.1-202612011500').catch(function(){}); }); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.4.0-202612011510').catch(function(){}); }); }
 </script>
 </body>
 </html>

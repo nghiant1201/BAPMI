@@ -1,5 +1,9 @@
 # Bắp Mì — các phiên bản
 
+## 1.4.0 · 2026-12-01
+- Thời khóa biểu từ ảnh: chụp hoặc chọn ảnh, Bắp Mì đọc ra từng buổi theo Thứ 2 … Chủ nhật, xem lại và sửa trước khi lưu (riêng từng bạn)
+- Lớp Tiếng Anh / Tiếng Trung buổi tối, cuối tuần tự thêm vào lịch nhắc (nhắc trước 15 phút); gợi ý giờ tự học vào chỗ trống
+
 ## 1.3.1 · 2026-12-01
 - Đổi mã gia đình: mọi máy nhập mã mới một lần
 
