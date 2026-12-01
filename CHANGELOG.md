@@ -1,5 +1,8 @@
 # Bắp Mì — các phiên bản
 
+## 1.3.1 · 2026-12-01
+- Đổi mã gia đình: mọi máy nhập mã mới một lần
+
 ## 1.3.0 · 2026-12-01
 - Chọn mẫu AI cho phần Nói chuyện: Claude Haiku 5.5 hoặc Gemini (dùng khóa Google AI Studio của bố mẹ, app tự lấy danh sách mẫu, mẫu Pro xếp đầu)
 - Hướng dẫn nối AI ngay lúc cài: mỗi máy dán khóa một lần
