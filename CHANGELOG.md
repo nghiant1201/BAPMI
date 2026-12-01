@@ -1,5 +1,10 @@
 # Bắp Mì — các phiên bản
 
+## 1.7.0 · 2026-12-01
+- Giọng AI (Gemini) đọc tiếng Anh, tiếng Trung tự nhiên như người thật: 10 giọng để chọn, mỗi câu tạo một lần rồi lưu trong máy, lỗi hoặc hết lượt tự dùng giọng máy
+- Có thể bật giọng AI cho cả tiếng Việt (chào, khen, nhắc lịch)
+- Trang Hôm nay có nút Kết nối Gemini của bố mẹ khi máy chưa có khóa AI; mục Mẫu AI có nút mở thẳng trang Google lấy khóa và 3 bước hướng dẫn
+
 ## 1.6.2 · 2026-12-01
 - Giọng tiếng Anh / tiếng Trung hay hơn: tự chọn giọng tự nhiên nhất trên máy (Natural, Enhanced, Google, Siri), tiếng Trung chỉ dùng giọng Phổ thông, không dùng giọng Quảng Đông
 - Chọn giọng riêng cho từng thứ tiếng ở Lịch & cài đặt → Giọng nói, có nghe thử và hướng dẫn tải giọng chất lượng cao
