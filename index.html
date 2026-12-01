@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<script>window.BAPMI_GATE = {"salt": "7eaf9721fd47c5a09e0bb81052e57a94", "iter": 150000, "hash": "9f3be6aff5391c137a50772ca785fc21cdfaeedf67924e8b63f42be063396459"};</script>
+<script>window.BAPMI_GATE = {"salt": "8f485ed10d54a26add3bd22a7ce8ef65", "iter": 150000, "hash": "d492d8d2f3c5d4591a115b14a3a9c9e851e03751faf138a078406c19d8a7247f"};</script>
 </head>
 <body>
 <meta charset="utf-8">
@@ -68,6 +68,9 @@ b,strong{font-weight:700}
 .top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
 .brand{font-family:var(--f-display); font-size:26px; font-weight:800; letter-spacing:-.01em; margin-right:auto}
 .brand span{color:var(--accent)}
+.vtag{display:inline-block; vertical-align:middle; font-family:var(--f-body); font-size:13px; font-weight:700; color:var(--ink); background:var(--corn); border:0; border-radius:999px; padding:2px 9px; margin-left:4px; cursor:pointer; letter-spacing:0}
+.brand .vtag{color:#1A1200}
+.gate-v{font-weight:700; font-size:14px}
 .seg{display:inline-flex; background:var(--soft); border-radius:999px; padding:3px; gap:2px}
 .seg button{border:0; background:transparent; padding:6px 14px; border-radius:999px; cursor:pointer; font-weight:600}
 .seg button[aria-pressed="true"]{background:var(--surface); box-shadow:0 1px 3px var(--shadow)}
@@ -324,7 +327,7 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:4px 0}
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">Bắp <span>Mì</span></div>
+    <div class="brand">Bắp <span>Mì</span> <button type="button" class="vtag" id="vtag" title="Phiên bản đang dùng · bấm xem có gì mới">v</button></div>
     <div class="seg kid" role="group" aria-label="Bạn nào đang học">
       <button id="prof-bap" type="button">Bắp · lớp 6</button>
       <button id="prof-mi" type="button">Mì · lớp 3</button>
@@ -405,7 +408,7 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:4px 0}
 /* KHÓA BẰNG MÃ GIA ĐÌNH — chỉ bản cài từ github.io: build_pwa chèn window.BAPMI_GATE = {salt, iter, hash} (PBKDF2-SHA256 của mã, mã gốc không nằm trong app).
    Máy nhập đúng mã một lần thì nhớ (localStorage 'bapmi-gate' = hash); đổi mã ở tools\cau_hinh.json rồi phát hành lại ⇒ mọi máy phải nhập lại.
    Chỉ để chặn người lạ dùng thử, không phải bảo mật tuyệt đối (ai đọc được mã nguồn vẫn lách được). */
-(function gate(){
+function gate(){
   const G = window.BAPMI_GATE; if (!G || (window.claude && window.claude.use)) return;
   let ok = false; try { ok = localStorage.getItem('bapmi-gate') === G.hash; } catch(e){}
   if (ok) return;
@@ -417,7 +420,7 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:4px 0}
     return hex(await crypto.subtle.deriveBits({ name:'PBKDF2', hash:'SHA-256', salt, iterations:G.iter }, key, 256));
   }
   const box = document.createElement('div'); box.className = 'gate';
-  box.innerHTML = '<form class="gate-card"><div class="gate-t">Bắp Mì</div><p>App học của gia đình Bắp Mì. Nhập <b>mã gia đình</b> để dùng trên máy này (chỉ nhập một lần).</p>' +
+  box.innerHTML = '<form class="gate-card"><div class="gate-t">Bắp Mì <span class="vtag">v' + APP_VERSION.ban + '</span></div><div class="gate-v">Phiên bản ' + APP_VERSION.ban + ' · phát hành ' + APP_VERSION.ngay + '</div><p>App học của gia đình Bắp Mì. Nhập <b>mã gia đình</b> để dùng trên máy này (chỉ nhập một lần).</p>' +
     '<input id="gate-code" type="password" autocomplete="off" placeholder="Mã gia đình" aria-label="Mã gia đình"><button type="submit">Vào app</button><p class="gate-msg" aria-live="polite"></p></form>';
   document.body.append(box);
   const f = box.querySelector('form'), inp = box.querySelector('input'), msg = box.querySelector('.gate-msg');
@@ -430,8 +433,9 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:4px 0}
     else { msg.textContent = 'Mã chưa đúng. Hỏi bố mẹ mã gia đình nhé.'; inp.value = ''; }
   });
   setTimeout(() => inp.focus(), 100);
-})();
-/*BAN-START*/const APP_VERSION = {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"], "lich_su": [{"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
+}
+/*BAN-START*/const APP_VERSION = {"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"], "lich_su": [{"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}, {"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
+gate();   // màn hình mã gia đình (cần APP_VERSION để hiện số phiên bản)
 /* ============ TIỆN ÍCH ============ */
 const $ = s => document.querySelector(s);
 function h(tag, props, ...kids){
@@ -1066,6 +1070,7 @@ function refreshDesk(){
   PIDS.forEach(id => { const b = $('#prof-' + id), p = store.profiles[id]; b.textContent = `${p.name} · lớp ${p.grade}`; b.setAttribute('aria-pressed', store.active === id); b.hidden = locked() && id !== deviceOwner(); });
   $('#rate').value = String(state.rate);
   const vb = $('#ver'); if (vb) vb.textContent = `Phiên bản ${APP_VERSION.ban} · Có gì mới`;
+  const vt = $('#vtag'); if (vt) vt.textContent = 'v' + APP_VERSION.ban;
 }
 PIDS.forEach(id => $('#prof-' + id).addEventListener('click', () => setProfile(id)));
 function setProfile(id){
@@ -1784,6 +1789,7 @@ refreshDesk();
   const hv = (location.hash || '#home').slice(1);
   go(!deviceOwner() ? 'who' : robotOn && hv === 'home' ? 'robot' : hv); }   // máy chưa chọn chủ: hỏi "Máy này của ai?"; tablet đặt bàn: vào màn hình robot
 greet();
+$('#vtag').addEventListener('click', () => $('#ver').click());
 $('#ver').addEventListener('click', () => { go('plan'); setTimeout(() => { const p = $('#ver-panel'); if (p) p.scrollIntoView({ behavior:'smooth' }); }, 50); });
 setTimeout(() => checkUpdate(false), 3000); setInterval(() => checkUpdate(false), 30 * 60e3);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(false); });
@@ -1822,7 +1828,7 @@ tick();
 </script>
 
 <script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.1.0-202612011433').catch(function(){}); }); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.1.1-202612011441').catch(function(){}); }); }
 </script>
 </body>
 </html>

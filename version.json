@@ -1,10 +1,7 @@
 {
- "ban": "1.1.0",
+ "ban": "1.1.1",
  "ngay": "2026-12-01",
  "ghi_chu": [
-  "Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh",
-  "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm",
-  "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê",
-  "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"
+  "Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"
  ]
 }
