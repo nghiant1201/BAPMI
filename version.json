@@ -1,8 +1,9 @@
 {
- "ban": "1.4.0",
+ "ban": "1.5.0",
  "ngay": "2026-12-01",
  "ghi_chu": [
-  "Thời khóa biểu từ ảnh: chụp hoặc chọn ảnh, Bắp Mì đọc ra từng buổi theo Thứ 2 … Chủ nhật, xem lại và sửa trước khi lưu (riêng từng bạn)",
-  "Lớp Tiếng Anh / Tiếng Trung buổi tối, cuối tuần tự thêm vào lịch nhắc (nhắc trước 15 phút); gợi ý giờ tự học vào chỗ trống"
+  "Nhắc trước giờ học: mỗi giờ học chọn được đúng giờ, 5, 10, 15, 30 phút, 1 hoặc 2 tiếng (“còn 15 phút nữa là đến giờ học…”)",
+  "Thêm / đổi / xóa lịch bằng giọng nói: “Hello Bắp Mì, thêm lịch học tiếng Anh thứ hai lúc 7 giờ tối”; thiếu gì Bắp Mì hỏi lại, kể cả nhắc trước bao lâu, và hỏi “đúng không?” trước khi lưu",
+  "Nói “hôm nay nghỉ” để tắt nhắc học hôm nay; bố mẹ bật / tắt sửa lịch bằng giọng nói ở Lịch & cài đặt"
  ]
 }
