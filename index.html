@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<script>window.BAPMI_GATE = {"salt": "13f363f6dcf302b57e21765fc0bb314c", "iter": 150000, "hash": "df171d46df494ef346bb083cc3c42717192f04115765e5077d09cc9984cc4da4"};</script>
+<script>window.BAPMI_GATE = {"salt": "fb7fcb5de7bd7d6c2778c17085c7341e", "iter": 150000, "hash": "a0824158938c931e66d72f343ff1e0fad69504bb5a8d460a7ee24458085934cd"};</script>
 </head>
 <body>
 <meta charset="utf-8">
@@ -434,7 +434,7 @@ function gate(){
   });
   setTimeout(() => inp.focus(), 100);
 }
-/*BAN-START*/const APP_VERSION = {"ban": "1.2.0", "ngay": "2026-12-01", "ghi_chu": ["Phần Nói chuyện và nhận xét phát âm chuyển sang Claude Haiku 5.5: nhanh hơn, rẻ hơn khoảng 40 lần (vài chục nghìn đồng một tháng)"], "lich_su": [{"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"]}, {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}, {"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
+/*BAN-START*/const APP_VERSION = {"ban": "1.3.0", "ngay": "2026-12-01", "ghi_chu": ["Chọn mẫu AI cho phần Nói chuyện: Claude Haiku 5.5 hoặc Gemini (dùng khóa Google AI Studio của bố mẹ, app tự lấy danh sách mẫu, mẫu Pro xếp đầu)", "Hướng dẫn nối AI ngay lúc cài: mỗi máy dán khóa một lần"], "lich_su": [{"ban": "1.2.0", "ngay": "2026-12-01", "ghi_chu": ["Phần Nói chuyện và nhận xét phát âm chuyển sang Claude Haiku 5.5: nhanh hơn, rẻ hơn khoảng 40 lần (vài chục nghìn đồng một tháng)"]}, {"ban": "1.1.1", "ngay": "2026-12-01", "ghi_chu": ["Hiện số phiên bản ngay khi mở app: trên màn hình nhập mã gia đình và cạnh tên Bắp Mì ở mọi trang (bấm vào để xem Có gì mới)"]}, {"ban": "1.1.0", "ngay": "2026-12-01", "ghi_chu": ["Mỗi máy một tài khoản riêng (Bắp hoặc Mì): lịch học, giờ nhắc, tiến độ, sao lưu không lẫn nhau; đổi tài khoản cần mã phụ huynh", "Nói chuyện với Bắp Mì ngoài giáo trình: chủ đề tự do, nói bằng micro, nói liền mạch; mỗi lượt có câu nên nói, mẹo phát âm và luyện đọc chấm điểm", "Khóa app bằng mã gia đình: máy lạ mở link không dùng được; không cho Google liệt kê", "Hiện số phiên bản, mục Có gì mới, tự báo khi có bản mới để cập nhật (tiến độ giữ nguyên)"]}, {"ban": "1.0.0", "ngay": "2026-12-01", "ghi_chu": ["Bản đầu tiên: 24 bài Tiếng Anh + 24 bài Tiếng Trung, đánh giá năng lực, nhập vai hội thoại, chấm sửa phát âm", "Chế độ robot gọi “Hello Bắp Mì”, nhắc lịch học, sao lưu / khôi phục tiến độ"]}]};/*BAN-END*/
 gate();   // màn hình mã gia đình (cần APP_VERSION để hiện số phiên bản)
 /* ============ TIỆN ÍCH ============ */
 const $ = s => document.querySelector(s);
@@ -835,12 +835,79 @@ function grade(lang, target, heard){
 /* ===== Hỏi AI: trong claude.ai dùng năng lực sample; app cài trên máy dùng khóa API Claude (tùy chọn) ===== */
 const STANDALONE = !(window.claude && window.claude.use);
 function apiKey(){ try { return localStorage.getItem('bapmi-key') || ''; } catch(e){ return ''; } }
-const aiReady = () => !!sample || (STANDALONE && !!apiKey());
+/* Chọn mẫu AI (bản cài máy): 'claude' = Claude Haiku 5.5 (khóa Anthropic) · 'gemini' = mẫu Gemini anh chọn (khóa Google AI Studio).
+   Lưu trong máy: bapmi-ai, bapmi-key (Claude), bapmi-gkey, bapmi-gmodel. Bản claude.ai luôn dùng Claude (khung trang chặn gọi Google). */
+const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
+const aiProvider = () => lsGet('bapmi-ai') || 'claude';
+const gKey = () => lsGet('bapmi-gkey'), gModel = () => lsGet('bapmi-gmodel');
+const aiReady = () => !!sample || (STANDALONE && (aiProvider() === 'gemini' ? !!(gKey() && gModel()) : !!apiKey()));
+const aiName = () => sample || aiProvider() !== 'gemini' ? 'Claude Haiku 5.5' : 'Gemini (' + gModel() + ')';
+async function askGemini(prompt, schema){
+  const key = gKey(), model = gModel().replace(/^models\//, ''); if (!key || !model) throw { code:'no_key' };
+  const keys = Object.keys(schema.properties);
+  const body = JSON.stringify({ contents:[{ role:'user', parts:[{ text: prompt + '\n\nChỉ trả về MỘT đối tượng JSON, đúng các khóa: ' + keys.join(', ') + '. Mô tả kiểu: ' + JSON.stringify(schema.properties) }] }],
+    generationConfig:{ responseMimeType:'application/json' } });
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
+    { method:'POST', headers:{ 'content-type':'application/json', 'x-goog-api-key': key }, body });
+  if (!res.ok){
+    const t = await res.text().catch(() => '');
+    if (/API[_ ]?key|API_KEY_INVALID|PERMISSION_DENIED|unregistered callers/i.test(t)) throw { code:'bad_key' };
+    if (/free[_ ]?tier|limit: ?0|billing|FAILED_PRECONDITION/i.test(t)) throw { code:'gemini_billing' };
+    if (res.status === 429) throw { code:'rate_limited' };
+    if (res.status === 404) throw { code:'gemini_model' };
+    throw { code:'upstream_error' };
+  }
+  const data = await res.json();
+  if (data.promptFeedback && data.promptFeedback.blockReason) throw { code:'refusal' };
+  const c = (data.candidates || [])[0]; if (!c) throw { code:'refusal' };
+  if (['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII'].includes(c.finishReason)) throw { code:'refusal' };
+  const text = ((c.content || {}).parts || []).filter(p => !p.thought && p.text).map(p => p.text).join('').trim().replace(/^```(?:json)?\s*|\s*```$/g, '');
+  let obj; try { obj = JSON.parse(text); } catch(e){ throw { code:'upstream_error' }; }
+  keys.forEach(k => { if (obj[k] == null) obj[k] = schema.properties[k].type === 'array' ? [] : ''; });   // thiếu khóa thì bù rỗng
+  return obj;
+}
+async function listGeminiModels(key){
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers:{ 'x-goog-api-key': key } });
+  if (!r.ok){ const t = await r.text().catch(() => ''); throw { code: /API[_ ]?key|PERMISSION/i.test(t) ? 'bad_key' : 'upstream_error' }; }
+  const j = await r.json();
+  return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/i.test(m.name) && !/embedding|image|tts|audio|live/i.test(m.name))
+    .map(m => ({ id: m.name.replace(/^models\//, ''), label: m.displayName || m.name.replace(/^models\//, '') }))
+    .sort((a, b) => (/pro/i.test(b.id) - /pro/i.test(a.id)) || b.id.localeCompare(a.id, 'en', { numeric:true }));
+}
+const AI_ERR = { bad_key:'Khóa AI không đúng, kiểm tra lại ở mục Lịch & cài đặt.', gemini_billing:'Mẫu Gemini này cần bật thanh toán trong Google AI Studio (Pro không có gói miễn phí). Chọn mẫu khác hoặc bật thanh toán.', gemini_model:'Không tìm thấy mẫu Gemini đã chọn, vào Lịch & cài đặt lấy lại danh sách mẫu.', rate_limited:'Bắp Mì hơi mệt (hết lượt tạm thời), chờ chút rồi nói lại nhé.', refusal:'Bắp Mì không trả lời câu này, mình nói chuyện khác nhé.', not_granted:'Trang chưa được phép hỏi AI.' };
+function aiPanel(){
+  const inp = (id, ph, val) => h('input', {type:'password', id, autocomplete:'off', placeholder:ph, value:val, style:'flex:1 1 220px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface)'});
+  const ck = inp('api-key', 'sk-ant-…', apiKey()), gk = inp('gem-key', 'Khóa Google AI Studio (AIza…)', gKey());
+  const sel = h('select', {id:'gem-model', class:'sm', 'aria-label':'Mẫu Gemini'}, gModel() ? h('option', {value:gModel(), selected:true}, gModel()) : h('option', {value:''}, '— bấm “Lấy danh sách mẫu” —'));
+  const gmsg = h('div', {style:'font-weight:700'});
+  const choose = v => { try { localStorage.setItem('bapmi-ai', v); } catch(e){} toast(v === 'gemini' ? 'Đã chọn Gemini.' : 'Đã chọn Claude Haiku 5.5.'); go('plan'); };
+  const radio = (v, label) => h('label', {class:'toggle'}, h('input', {type:'radio', name:'ai-prov', id:'ai-' + v, checked: aiProvider() === v ? true : null, onchange: () => choose(v)}), label);
+  return h('div', {class:'panel stack'}, h('h2', {class:'h3'}, 'Mẫu AI cho phần Nói chuyện'),
+    h('div', null, 'Dùng cho ', h('b', null, 'Nói chuyện với Bắp Mì'), ' và ', h('b', null, 'nhận xét chi tiết cách sửa phát âm'), '. Khóa chỉ lưu trong máy này. Không có khóa thì học bài, nhập vai, chấm điểm, ôn tập, nhắc lịch, chế độ robot vẫn chạy đủ.'),
+    h('div', {class:'row', style:'gap:18px'}, radio('claude', 'Claude Haiku 5.5'), radio('gemini', 'Gemini (Google)')),
+    h('div', {class:'tip'}, 'Đang dùng: ', h('b', null, aiReady() ? aiName() : 'chưa có khóa cho mẫu đã chọn')),
+    aiProvider() === 'claude'
+      ? h('div', {class:'stack', style:'gap:8px'},
+          h('div', null, h('b', null, 'Claude Haiku 5.5'), ': nhanh, rẻ (mỗi lượt khoảng vài đồng, dùng đều vài chục nghìn đồng một tháng), tiếng Việt / Anh / Trung tốt. Dữ liệu qua API không dùng để huấn luyện AI. Lấy khóa ở console.anthropic.com.'),
+          h('form', {class:'typed', onsubmit: e => { e.preventDefault(); try { localStorage.setItem('bapmi-key', ck.value.trim()); } catch(err){} toast(ck.value.trim() ? 'Đã lưu khóa Claude.' : 'Đã xóa khóa Claude.'); go('plan'); }}, ck, h('button', {class:'btn', type:'submit'}, 'Lưu khóa')))
+      : h('div', {class:'stack', style:'gap:8px'},
+          h('div', null, h('b', null, 'Gemini'), ': mở aistudio.google.com ', h('b', null, 'bằng tài khoản Google của bố mẹ'), ' → Get API key → Create API key → chép khóa dán vào ô dưới (mỗi máy dán một lần). Gói Gemini Pro trong app Gemini của Google không dùng chung được cho app này; khóa AI Studio tính riêng. Mẫu ', h('b', null, 'Pro'), ' (hiện là bản thử gemini-3.1-pro-preview) ', h('b', null, 'cần bật thanh toán'), ', giá cao hơn Haiku khoảng 20 lần. Mẫu Flash / Hydrogen có gói miễn phí, nhưng ', h('b', null, 'gói miễn phí Google được dùng nội dung trò chuyện để cải thiện sản phẩm'), '.'),
+          h('form', {class:'typed', onsubmit: async e => { e.preventDefault(); const k = gk.value.trim(); try { localStorage.setItem('bapmi-gkey', k); } catch(err){}
+              if (!k){ toast('Đã xóa khóa Gemini.'); go('plan'); return; }
+              gmsg.textContent = 'Đang lấy danh sách mẫu…';
+              try { const ms = await listGeminiModels(k); sel.textContent = ''; ms.forEach(m => sel.append(h('option', {value:m.id, selected: m.id === gModel() ? true : null}, m.label + ' (' + m.id + ')')));
+                gmsg.textContent = ms.length ? `Có ${ms.length} mẫu. Chọn mẫu rồi bấm “Dùng mẫu này”. Mẫu có chữ Pro xếp đầu.` : 'Không thấy mẫu nào dùng được.'; }
+              catch(err){ gmsg.textContent = err && err.code === 'bad_key' ? 'Khóa Gemini không đúng.' : 'Chưa lấy được danh sách (cần mạng).'; } }},
+            gk, h('button', {class:'btn', type:'submit'}, 'Lưu khóa & lấy danh sách mẫu')),
+          h('div', {class:'row'}, sel, h('button', {class:'btn', type:'button', onclick: () => { if (!sel.value) return; try { localStorage.setItem('bapmi-gmodel', sel.value); } catch(err){} toast('Đã chọn ' + sel.value); go('plan'); }}, 'Dùng mẫu này')), gmsg),
+    h('div', {class:'note'}, 'Tiến độ học lưu trong máy này. Trước khi đổi máy, cài lại app hay xóa dữ liệu trình duyệt, hãy ', h('b', null, 'tải file sao lưu'), ' ở khung dưới.'));
+}
 /* Mẫu AI: Claude Haiku 5.5 (anh chốt 01/12/2026 — rẻ ~40 lần Opus, đủ tốt cho nói chuyện với trẻ em).
    Haiku 5.5: không có fallback phía máy chủ (không gửi `fallbacks`), suy nghĩ thích ứng bật sẵn ⇒ effort 'low', đọc khối theo `type`. */
 const AI_MODEL = 'claude-haiku-5-5';
 async function askAI(prompt, schema){
   if (sample) return sample.json(prompt + '\nChỉ trả về JSON đúng dạng: ' + JSON.stringify(schema.properties), { model:AI_MODEL, modelTier:'quick', effort:'low', cache:false });
+  if (aiProvider() === 'gemini') return askGemini(prompt, schema);
   const key = apiKey(); if (!key) throw { code:'no_key' };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method:'POST',
@@ -1355,7 +1422,7 @@ function renderPron(root){
     h('div', null, h('span', {class:'tag ' + lang}, LANG_NAME[lang]), h('h1', {class:'h2', style:'margin-top:6px'}, 'Phòng luyện phát âm')),
     h('div', null, 'Bắp Mì nghe bạn đọc, ', h('b', null, 'tô đỏ chỗ chưa đúng'), ' và chỉ cách sửa (đặt lưỡi, môi, thanh điệu). Gõ bất kỳ câu nào để luyện, hoặc xem các âm khó của người Việt bên dưới.'),
     !dict ? h('div', {class:'note'}, STANDALONE ? 'Máy này chưa cho trình duyệt nghe giọng nói. Bạn dùng micro trên bàn phím điện thoại để đọc vào ô chữ, Bắp Mì vẫn chấm được.' : 'Micro của Bắp Mì chỉ chạy khi mở trang trên claude.ai bằng Chrome / Edge trên máy tính hoặc cửa sổ chính của ứng dụng Claude. Ở chỗ khác, bạn dùng micro trên bàn phím điện thoại để đọc vào ô chữ.') : null,
-    !aiReady() ? h('div', {class:'note'}, STANDALONE ? 'Phần nhận xét chi tiết cách sửa cần khóa API Claude (mục Lịch & cài đặt). Không có vẫn chấm điểm và tô màu được.' : 'Phần nhận xét chi tiết cần đăng nhập claude.ai. Không có phần này vẫn chấm điểm và tô màu được.') : null,
+    !aiReady() ? h('div', {class:'note'}, STANDALONE ? 'Phần nhận xét chi tiết cách sửa cần khóa AI (mục Lịch & cài đặt). Không có vẫn chấm điểm và tô màu được.' : 'Phần nhận xét chi tiết cần đăng nhập claude.ai. Không có phần này vẫn chấm điểm và tô màu được.') : null,
     h('form', {class:'typed', onsubmit: e => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; free.textContent = ''; free.append(pronPanel(lang, { t }, { label:'Câu tự chọn' })); }}, inp, h('button', {class:'btn primary', type:'submit'}, 'Luyện câu này')),
     free));
   if (lang === 'zh') root.append(h('div', {class:'panel stack'}, h('h2', {class:'h3'}, 'Bốn thanh điệu'), h('div', {html: toneChart()}), h('div', {class:'tip', html: C.lessons[0].f.tip}),
@@ -1427,7 +1494,7 @@ function renderChat(root){
   bigMic.addEventListener('click', listenTurn);
   const send = async (textIn, voice) => {
     const text = (textIn || ta.value).trim(); if (!text || busy) return;
-    if (!aiReady()){ toast(STANDALONE ? 'Dán khóa API Claude ở mục Lịch & cài đặt để nói chuyện với Bắp Mì.' : 'Nói chuyện cần mở trang trên claude.ai khi đã đăng nhập.'); return; }
+    if (!aiReady()){ toast(STANDALONE ? 'Chọn mẫu AI và dán khóa ở mục Lịch & cài đặt để nói chuyện với Bắp Mì.' : 'Nói chuyện cần mở trang trên claude.ai khi đã đăng nhập.'); return; }
     if (!textIn) ta.value = '';
     chat.msgs.push({ r:'me', t:text, voice: !!voice }); busy = true; drawMsgs(); robot.mood('think');
     const L2 = lang === 'en' ? 'tiếng Anh' : 'tiếng Trung phổ thông';
@@ -1451,7 +1518,7 @@ ${hist}`;
     } catch(e){
       busy = false; chat.msgs.pop(); if (!voice) ta.value = text; drawMsgs(); robot.mood('sad', 1200);
       const c = e && e.code;
-      toast(c === 'rate_limited' ? 'Bắp Mì hơi mệt, chờ chút rồi nói lại nhé.' : c === 'not_granted' ? 'Trang chưa được phép hỏi AI.' : c === 'bad_key' ? 'Khóa API không đúng, kiểm tra lại ở mục Lịch & cài đặt.' : c === 'refusal' ? 'Bắp Mì không trả lời câu này, mình nói chuyện khác nhé.' : 'Chưa gửi được, kiểm tra mạng rồi thử lại nhé.');
+      toast(AI_ERR[c] || 'Chưa gửi được, kiểm tra mạng rồi thử lại nhé.');
       if (c === 'not_granted') sample = null;
     }
   };
@@ -1463,7 +1530,7 @@ ${hist}`;
   root.append(h('div', {class:'panel stack'},
     h('div', null, h('span', {class:'tag ' + lang}, LANG_NAME[lang]), h('h1', {class:'h2', style:'margin-top:6px'}, 'Nói chuyện với Bắp Mì')),
     h('div', null, 'Nói thẳng với Bắp Mì như nói với bạn. Mỗi lượt Bắp Mì trả lời bằng giọng, chỉ ', h('b', null, 'câu bạn nên nói'), ', ', h('b', null, 'mẹo phát âm'), ' nếu nghe chưa chuẩn, và nút ', h('b', null, 'Luyện đọc câu này'), ' để chấm điểm. Chưa biết nói thì nói / gõ tiếng Việt, Bắp Mì dạy.'),
-    !aiReady() ? h('div', {class:'note'}, STANDALONE ? 'Phần này cần khóa API Claude: dán ở mục Lịch & cài đặt. Học bài, nhập vai, chấm phát âm vẫn chạy không cần khóa.' : 'Phần này cần mở trang trên claude.ai khi đã đăng nhập.') : null,
+    !aiReady() ? h('div', {class:'note'}, STANDALONE ? 'Phần này cần khóa AI (Claude Haiku hoặc Gemini): chọn ở mục Lịch & cài đặt. Học bài, nhập vai, chấm phát âm vẫn chạy không cần khóa.' : 'Phần này cần mở trang trên claude.ai khi đã đăng nhập.') : null,
     h('label', {class:'row', style:'gap:8px; font-weight:600'}, 'Chủ đề', sel),
     list,
     h('div', {class:'row'}, dict ? bigMic : null, STANDALONE && dict ? handsBox : null), live,
@@ -1570,14 +1637,8 @@ function renderPlan(root){
         h('label', {class:'row', style:'gap:6px; font-weight:600'}, 'Tiếng Trung bắt đầu ở', zhS),
         h('div', null, h('button', {class:'btn primary', type:'submit'}, 'Lưu hồ sơ')))));
   }
-  if (STANDALONE){
-    const key = h('input', {type:'password', id:'api-key', autocomplete:'off', placeholder:'sk-ant-…', value: apiKey(), 'aria-label':'Khóa API Claude', style:'flex:1 1 220px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface)'});
-    root.append(h('div', {class:'panel stack'}, h('h2', {class:'h3'}, 'Cài đặt trên máy này'),
-      h('div', null, 'Khóa API Claude (không bắt buộc) để bật ', h('b', null, 'trò chuyện tự do'), ' và ', h('b', null, 'nhận xét chi tiết cách sửa phát âm'), '. Khóa chỉ lưu trong máy này, gửi thẳng tới Anthropic. Không có khóa thì học bài, nhập vai, chấm điểm, ôn tập, nhắc lịch vẫn chạy đủ.'),
-      h('div', null, 'Mẫu AI: ', h('b', null, 'Claude Haiku 5.5'), ' (mẫu nhanh, giá rẻ). Mỗi lượt nói chuyện tốn khoảng vài đồng; dùng đều mỗi ngày vẫn chỉ vài chục nghìn đồng một tháng. Dữ liệu gửi qua API không dùng để huấn luyện AI.'),
-      h('form', {class:'typed', onsubmit: e => { e.preventDefault(); try { localStorage.setItem('bapmi-key', key.value.trim()); } catch(err){} toast(key.value.trim() ? 'Đã lưu khóa trên máy này.' : 'Đã xóa khóa.'); }}, key, h('button', {class:'btn', type:'submit'}, 'Lưu khóa')),
-      h('div', {class:'note'}, 'Tiến độ học lưu trong máy này. Trước khi đổi máy, cài lại app hay xóa dữ liệu trình duyệt, hãy ', h('b', null, 'tải file sao lưu'), ' ở khung dưới.')));
-  }
+  if (STANDALONE) root.append(aiPanel());
+  else root.append(h('div', {class:'panel stack'}, h('h2', {class:'h3'}, 'Mẫu AI'), h('div', null, 'Trên claude.ai, phần Nói chuyện dùng ', h('b', null, 'Claude Haiku 5.5'), ' qua tài khoản đang đăng nhập. Muốn chọn Gemini thì dùng bản cài trên điện thoại / iPad (mục này trong bản cài).')));
   root.append(backupPanel());
   root.append(versionPanel());
   drawDesk();
@@ -1730,7 +1791,8 @@ function renderWho(root){
       card('bap', B.name, `Lớp ${B.grade} · máy riêng của ${B.name}`),
       card('mi', M.name, `Lớp ${M.grade} · máy riêng của ${M.name}`),
       card('shared', 'Máy dùng chung', 'Cả hai bạn dùng một máy, bấm tên để đổi, nhắc giờ học của cả hai')),
-    h('div', null, 'Sau này muốn đổi: Lịch & cài đặt → Tài khoản trên máy này', pinSet() ? ' (cần mã phụ huynh).' : '. Nên đặt mã phụ huynh để các con không tự đổi.')));
+    h('div', null, 'Sau này muốn đổi: Lịch & cài đặt → Tài khoản trên máy này', pinSet() ? ' (cần mã phụ huynh).' : '. Nên đặt mã phụ huynh để các con không tự đổi.'),
+    STANDALONE ? h('div', {class:'tip'}, h('b', null, 'Bước tiếp (một lần trên máy này, để Nói chuyện với Bắp Mì): '), 'Lịch & cài đặt → Mẫu AI → chọn ', h('b', null, 'Gemini'), ' → dán khóa lấy ở aistudio.google.com (đăng nhập bằng tài khoản Google của bố mẹ, bấm Get API key) → chọn mẫu. Hoặc chọn Claude Haiku 5.5 và dán khóa Anthropic.') : null));
 }
 function accountPanel(){
   const own = deviceOwner(), field = (id, ph) => h('input', {type:'password', inputmode:'numeric', id, autocomplete:'off', placeholder:ph, style:'flex:1 1 140px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface)'});
@@ -1832,7 +1894,7 @@ tick();
 </script>
 
 <script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.2.0-202612011453').catch(function(){}); }); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=1.3.0-202612011458').catch(function(){}); }); }
 </script>
 </body>
 </html>
