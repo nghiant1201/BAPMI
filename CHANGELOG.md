@@ -1,5 +1,10 @@
 # Bắp Mì — các phiên bản
 
+## 1.8.0 · 2026-12-02
+- Hỏi đáp tự do: gọi “Hello Bắp Mì” rồi hỏi gì cũng được (vì sao trời mưa, cá voi ăn gì, con mèo tiếng Anh là gì…), Bắp Mì trả lời bằng tiếng Việt, ngắn, hợp tuổi, kèm một từ tiếng Anh / tiếng Trung để học thêm
+- Hỏi tiếp không cần gọi tên trong 8 giây; bài tập thì gợi ý cách làm, không giải sẵn; chuyện không hợp tuổi thì khuyên hỏi bố mẹ
+- Màn hình robot có ô gõ câu hỏi; Lịch & cài đặt có nút bật / tắt hỏi đáp tự do và xem lại 40 câu con đã hỏi
+
 ## 1.7.0 · 2026-12-01
 - Giọng AI (Gemini) đọc tiếng Anh, tiếng Trung tự nhiên như người thật: 10 giọng để chọn, mỗi câu tạo một lần rồi lưu trong máy, lỗi hoặc hết lượt tự dùng giọng máy
 - Có thể bật giọng AI cho cả tiếng Việt (chào, khen, nhắc lịch)
