@@ -1,5 +1,10 @@
 # Bắp Mì — các phiên bản
 
+## 1.9.0 · 2026-12-02
+- Học bằng giọng nói, không cần nhìn màn hình: nói “Hello Bắp Mì, học tiếng Anh” (hoặc tiếng Trung) là Bắp Mì dạy luôn bài đang học
+- Bắp Mì đọc từ và câu, bé đọc theo, Bắp Mì chấm và nhắc chỗ chưa đúng, đọc chậm cho bé đọc lại; sau đó đóng vai, kiểm tra nói (Bắp Mì nói tiếng Việt, bé nói tiếng Anh / Trung) và nói chuyện tự do có sửa câu
+- Nói “stop” để nghỉ; tiến độ, thẻ ôn, điểm ghi như học trên màn hình; trang Hôm nay có nút Học bằng giọng nói, bố mẹ bật / tắt ở Lịch & cài đặt
+
 ## 1.8.0 · 2026-12-02
 - Hỏi đáp tự do: gọi “Hello Bắp Mì” rồi hỏi gì cũng được (vì sao trời mưa, cá voi ăn gì, con mèo tiếng Anh là gì…), Bắp Mì trả lời bằng tiếng Việt, ngắn, hợp tuổi, kèm một từ tiếng Anh / tiếng Trung để học thêm
 - Hỏi tiếp không cần gọi tên trong 8 giây; bài tập thì gợi ý cách làm, không giải sẵn; chuyện không hợp tuổi thì khuyên hỏi bố mẹ
