@@ -1,5 +1,10 @@
 # Bắp Mì — các phiên bản
 
+## 1.10.0 · 2026-12-02
+- Kiểm tra trình độ bằng giọng nói: Bắp Mì nói tiếng Việt, bé nói tiếng Anh / Trung, mỗi cấp 4 câu, đúng 3/4 thì lên cấp, dừng ở cấp còn khó rồi học luôn đúng bài
+- Tiếng Anh chưa đánh giá thì Bắp Mì tự kiểm tra trước khi học bằng giọng nói; nói “kiểm tra trình độ” hoặc “kiểm tra trình độ tiếng Trung” để làm lại
+- Nói chuyện với Bắp Mì (tự do và trong bài học bằng giọng nói) theo đúng trình độ từng bạn: dùng từ con đã học, câu dài vừa sức cấp đang học
+
 ## 1.9.0 · 2026-12-02
 - Học bằng giọng nói, không cần nhìn màn hình: nói “Hello Bắp Mì, học tiếng Anh” (hoặc tiếng Trung) là Bắp Mì dạy luôn bài đang học
 - Bắp Mì đọc từ và câu, bé đọc theo, Bắp Mì chấm và nhắc chỗ chưa đúng, đọc chậm cho bé đọc lại; sau đó đóng vai, kiểm tra nói (Bắp Mì nói tiếng Việt, bé nói tiếng Anh / Trung) và nói chuyện tự do có sửa câu
